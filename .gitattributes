@@ -1,0 +1,7 @@
+# Preserve exact bytes of the frozen product and acceptance evidence.
+codex32/** -text
+acceptance/** -text
+*.zip binary
+*.tar.gz binary
+/README.md text eol=lf
+/.github/*.md text eol=lf

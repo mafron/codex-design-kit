@@ -1,0 +1,21 @@
+{
+  "identity": "SHA256 of contents.sha256 (268 files including SHA256SUMS, sorted by path relative to codex32/, UTF-8, LF)",
+  "candidate_sha256": "4cabe169a9021b0e18ae10303ecacc3e9983c390048144acff47e8794605853c",
+  "changed_files": [
+    "SHA256SUMS",
+    "assurance/baseline.json",
+    "assurance/recovery.json",
+    "rc4/lab.py",
+    "tools/verify_model.py"
+  ],
+  "archive_sha256": {
+    "codex32-candidate.zip": "a2f07bf5052a4029afbac74ec9f7cb5c5ce2ab81fc65bd00387d8790a6df7e5b",
+    "codex32-candidate.tar.gz": "5c21f78edc55c0d768440005b5efd1a5f8c641fb278de367661e4a4086a190da"
+  },
+  "original_rc7_zip_sha256": "63602ce4fda9c2febf130551175e5a1ad841aae6ff4942245e4be511645134bd",
+  "original_patch_sha256": "0503858104d0339a2a8bc8ce691bf11f7e34304fdaeac429fcdb413e1c821bef",
+  "identical_files": 268,
+  "zip_tar_match": true,
+  "release": "BLOCKED",
+  "policy_approved": false
+}

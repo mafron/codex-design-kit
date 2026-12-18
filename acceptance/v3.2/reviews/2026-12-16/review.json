@@ -1,0 +1,265 @@
+{
+  "date_jst": "2026-12-16",
+  "scope": "FROZEN",
+  "release": "BLOCKED",
+  "integration": "BLOCKED",
+  "type": "ACCEPTANCE_REVIEW_ONLY",
+  "candidate_sha256": "4cabe169a9021b0e18ae10303ecacc3e9983c390048144acff47e8794605853c",
+  "identity": {
+    "handoff_zip": "8260babbfe61a1d82979cbfb1eca06f1dfcf6ff70f82f1757a9adbf1da8123e5",
+    "content_sha256": "4cabe169a9021b0e18ae10303ecacc3e9983c390048144acff47e8794605853c",
+    "changed": [
+      "SHA256SUMS",
+      "assurance/baseline.json",
+      "assurance/recovery.json",
+      "rc4/lab.py",
+      "tools/verify_model.py"
+    ],
+    "identical_files": 268,
+    "archives": {
+      "codex32-candidate.zip": "a2f07bf5052a4029afbac74ec9f7cb5c5ce2ab81fc65bd00387d8790a6df7e5b",
+      "codex32-candidate.tar.gz": "5c21f78edc55c0d768440005b5efd1a5f8c641fb278de367661e4a4086a190da"
+    },
+    "original": "63602ce4fda9c2febf130551175e5a1ad841aae6ff4942245e4be511645134bd",
+    "patch": "0503858104d0339a2a8bc8ce691bf11f7e34304fdaeac429fcdb413e1c821bef",
+    "status": "MATCH"
+  },
+  "approval_ref": null,
+  "policy_sha256": null,
+  "technical_recommendation": "RECOMMEND_ADOPTION",
+  "formal_adoption": false,
+  "regression": {
+    "groups": [
+      12,
+      17,
+      83,
+      91,
+      30,
+      26,
+      27,
+      26,
+      6,
+      37,
+      21,
+      9,
+      13,
+      1,
+      27
+    ],
+    "total": 426,
+    "first_attempt": "Wrong RC2 directory supplied. Full corrected run only counted."
+  },
+  "additional": {
+    "order": 9,
+    "reinterrupt": 16,
+    "double_interruption": 13,
+    "missing_receipts": 0,
+    "missing_ticket_links": 0,
+    "pending": 0
+  },
+  "archived_replay": {
+    "cases": 140,
+    "match": true,
+    "freshness": "UNKNOWN"
+  },
+  "unsigned_layout": {
+    "scope": "UNSIGNED_PACKAGING_TEST",
+    "worker_isolation": "NOT_RUN",
+    "signed": false,
+    "model_patterns": 22,
+    "replay": {
+      "run_id": "RUN-2d28930889714ce0a5f2ea6b7ebfaf33",
+      "status": "PASS",
+      "files": 17,
+      "hashes_verified": true,
+      "implementation": "EXECUTED",
+      "integration": "BLOCKED",
+      "replay": "MATCH",
+      "cases": 70,
+      "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9"
+    },
+    "release": "BLOCKED",
+    "integration": "BLOCKED"
+  },
+  "preflight": {
+    "live": "BLOCKED",
+    "trial": {
+      "status": "BLOCKED",
+      "code": "SEPARATE_UID_LAB_REQUIRED",
+      "release": "BLOCKED",
+      "integration": "BLOCKED",
+      "fallback": false
+    },
+    "drill": {
+      "status": "BLOCKED",
+      "code": "SEPARATE_UID_LAB_REQUIRED",
+      "release": "BLOCKED",
+      "integration": "BLOCKED",
+      "fallback": false
+    },
+    "worker": {
+      "scope": "WORKER_ONLY_SYNTHETIC_TARGETS",
+      "status": "BLOCKED",
+      "fallback": false,
+      "release": "BLOCKED",
+      "integration": "BLOCKED",
+      "signed": false,
+      "code": "ISOLATION_UNAVAILABLE"
+    },
+    "sandbox_approval": "Additional isolated smoke probe denied by environment approval policy. No fallback."
+  },
+  "items": [
+    {
+      "id": "A1",
+      "phase": "機能凍結・候補確定",
+      "label": "修正差分",
+      "criterion": "報告の4点を対象原版に対してレビューし、採否を記録する。旧監査器と承認基準を保管する。",
+      "status": "PENDING",
+      "observation": "4点の修正を技術的に推奨。原版からパッチを適用し同一候補を再現した。採否は責任者が決定する。"
+    },
+    {
+      "id": "A2",
+      "phase": "機能凍結・候補確定",
+      "label": "保証範囲",
+      "criterion": "管理されたLinux環境・同梱サンプル・明示した有限モデルに限定する。",
+      "status": "FROZEN",
+      "observation": "管理下の単一Linuxサイト、同梱サンプル、明記した有限モデルに限定。"
+    },
+    {
+      "id": "A3",
+      "phase": "機能凍結・候補確定",
+      "label": "候補の識別",
+      "criterion": "修正後コード、仕様、依存関係、実行環境の識別情報を記録する。配布物のハッシュと区別する。",
+      "status": "PASS",
+      "observation": "単独ZIP・内包ZIP・tar.gz・パッチ適用結果の268ファイルを照合。識別子一致。"
+    },
+    {
+      "id": "A4",
+      "phase": "機能凍結・候補確定",
+      "label": "受入条件",
+      "criterion": "この文書の3段階を適用する。環境不足の再試行では同じ候補を使う。",
+      "status": "FROZEN",
+      "observation": "既存の19条件を維持。RC番号の追加なし。"
+    },
+    {
+      "id": "A5",
+      "phase": "機能凍結・候補確定",
+      "label": "信頼基準",
+      "criterion": "承認者が補完した仕様と新ポリシーを確認し、承認記録、公開鍵の参照、ポリシーハッシュを保存する。",
+      "status": "PENDING",
+      "observation": "正式ポリシーのハッシュと承認参照は空欄。試験鍵で代用しない。"
+    },
+    {
+      "id": "B1",
+      "phase": "実機一貫検証",
+      "label": "管理主体",
+      "criterion": "6つのUIDで96/96操作が期待どおり。許可16、拒否80。",
+      "status": "PASS",
+      "observation": "引継ぎ証拠の署名を再検証。6 UIDで許可16、拒否80。本環境での再実行は起動前停止。"
+    },
+    {
+      "id": "B2",
+      "phase": "実機一貫検証",
+      "label": "ファイル変更",
+      "criterion": "専用試験ファイルの書換え・改名・削除が126/126。許可21、拒否105。",
+      "status": "PASS",
+      "observation": "引継ぎ証拠の署名を再検証。許可21、拒否105。本環境での再実行は起動前停止。"
+    },
+    {
+      "id": "B3",
+      "phase": "実機一貫検証",
+      "label": "署名対象のWorker",
+      "criterion": "当該発行の実行IDと隔離証拠が一致。18/18操作を拒否し、非隔離への切替なし。",
+      "status": "BLOCKED",
+      "observation": "引継ぎの18操作は未署名の単体試験。今回も署名対象の実行IDに結び付く証拠がない。"
+    },
+    {
+      "id": "B4",
+      "phase": "実機一貫検証",
+      "label": "通常の発行と監査",
+      "criterion": "署名付き発行が成功。署名・登録・公開記録・実行IDが対応し、実装70ケースが再評価で一致。",
+      "status": "BLOCKED",
+      "observation": "現在のUIDではtrialが開始前に停止。引継ぎ先のDocker記録でも隔離が不成立。"
+    },
+    {
+      "id": "B5",
+      "phase": "実機一貫検証",
+      "label": "失効",
+      "criterion": "失効前の監査はPASS。最新の成功を失効した後はBLOCKEDかつRUN_REVOKED。保存済み結果は再評価でき、古い成功へ振り替えない。",
+      "status": "NOT_RUN",
+      "observation": "新規発行が成立せず、実機失効の対象がない。"
+    },
+    {
+      "id": "B6",
+      "phase": "実機一貫検証",
+      "label": "永続サイトでの中断",
+      "criterion": "新規専用サイトで予約確定直後、復旧中の取消確定直後、別依頼の署名直後で中断し、同じ永続状態から再開する。",
+      "status": "BLOCKED",
+      "observation": "永続サイトのdrillはこの環境のUID条件を満たさず停止。模擬試験は別集計。"
+    },
+    {
+      "id": "B7",
+      "phase": "実機一貫検証",
+      "label": "復旧結果",
+      "criterion": "drill用サイトで署名済み取消証拠1件、正式登録1件、未処理予約0件、重複登録0件。再復旧はCLEAN。",
+      "status": "NOT_RUN",
+      "observation": "引継ぎの永続サイトは取消0、登録0、未処理0。空の台帳に対するCLEANは受入成功に含めない。"
+    },
+    {
+      "id": "B8",
+      "phase": "実機一貫検証",
+      "label": "控え付き監査",
+      "criterion": "同サイトの照合結果はPASS。鮮度の根拠はLIVE_WITNESS_AND_CHECKPOINT。台帳と控えの連番を記録する。",
+      "status": "NOT_RUN",
+      "observation": "保存済みの署名付き応答は照合済み。対象実行に対するオンライン控え付き監査は未実行。"
+    },
+    {
+      "id": "C1",
+      "phase": "配布確認・正式承認",
+      "label": "新規展開",
+      "criterion": "配布用アーカイブを空の作業領域に展開。収録ファイルとチェックサムを照合する。",
+      "status": "PASS",
+      "observation": "空の作業先へ展開。内蔵267件と外部一覧268件を照合。"
+    },
+    {
+      "id": "C2",
+      "phase": "配布確認・正式承認",
+      "label": "原版併用回帰",
+      "criterion": "同梱287件、v3.0原版112件、v3.2 RC2外部互換27件の合計426件が成功。比較用の重複を含む実行件数。",
+      "status": "PASS",
+      "observation": "新規展開から同梱287、v3.0原版112、RC2外部27の計426件成功。初回のパス指定誤りによる中断は集計外。"
+    },
+    {
+      "id": "C3",
+      "phase": "配布確認・正式承認",
+      "label": "証拠の再評価",
+      "criterion": "発行時点の承認基準で、失効済みを含む対象の全署名証拠を再評価する。旧証拠140件の一致も確認する。",
+      "status": "BLOCKED",
+      "observation": "旧2実行140件は一致。発行・失効に関する今回の実機証拠が未生成。オフラインで現在の有効性は不明。"
+    },
+    {
+      "id": "C4",
+      "phase": "配布確認・正式承認",
+      "label": "配布物の一致",
+      "criterion": "配布物の検証対象と実機試験時の候補をファイル単位で照合する。配布ZIP・tar.gzの中身を照合する。",
+      "status": "PASS",
+      "observation": "候補の全ファイルを引継ぎのイメージ内一覧と照合。新しい実機試験時にも同じ識別子を照合する。"
+    },
+    {
+      "id": "C5",
+      "phase": "配布確認・正式承認",
+      "label": "制約の明記",
+      "criterion": "有限モデル、実装シナリオ、実測環境、信頼主体、保証外事項をリリースノートに明示する。",
+      "status": "PENDING",
+      "observation": "引継ぎのリリースノート案を確認。正式採用の判断は未実施。"
+    },
+    {
+      "id": "C6",
+      "phase": "配布確認・正式承認",
+      "label": "独立承認",
+      "criterion": "独立した承認者が対象ハッシュ・実測証拠・制約を確認し、リリース可否と根拠を記録する。",
+      "status": "PENDING",
+      "observation": "独立承認なし。承認の代行は行っていない。"
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+--- a/tools/verify_model.py
++++ b/tools/verify_model.py
+@@ -4,6 +4,8 @@
+ from copy import deepcopy
+ ROOT=Path(__file__).resolve().parents[1]
+ sys.path.insert(0,str(ROOT))
++# Pin this kit's reference package before v3.0 adds its own reference/ to sys.path.
++import reference.preview
+ from engine31.backend import select
+ 
+ def verify(backend):
+--- a/assurance/baseline.json
++++ b/assurance/baseline.json
+@@ -10,7 +10,7 @@
+       "allow": false
+     },
+     {
+-      "id": "R1",
++      "id": "R2",
+       "when": {
+         "repair": "no"
+       },
+--- a/assurance/recovery.json
++++ b/assurance/recovery.json
+@@ -49,7 +49,7 @@
+     "guarded",
+     "late"
+   ],
+-  "baseline_sha256": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
++  "baseline_sha256": "8c7e23f5bf77613b9ab900cf65459fe1b1d0cbd07a109db2aa38aebfefdad8d8",
+   "changes": [
+     {
+       "input": {
+@@ -453,6 +453,366 @@
+       "id": "T10",
+       "input": {
+         "cut": "verified",
++        "evidence": "index",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T11",
++      "input": {
++        "cut": "signed",
++        "evidence": "ok",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T12",
++      "input": {
++        "cut": "signed",
++        "evidence": "ok",
++        "repair": "no"
++      },
++      "expected": true
++    },
++    {
++      "id": "T13",
++      "input": {
++        "cut": "signed",
++        "evidence": "missing",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T14",
++      "input": {
++        "cut": "signed",
++        "evidence": "missing",
++        "repair": "no"
++      },
++      "expected": true
++    },
++    {
++      "id": "T15",
++      "input": {
++        "cut": "signed",
++        "evidence": "receipt",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T16",
++      "input": {
++        "cut": "signed",
++        "evidence": "receipt",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T17",
++      "input": {
++        "cut": "signed",
++        "evidence": "summary",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T18",
++      "input": {
++        "cut": "signed",
++        "evidence": "summary",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T19",
++      "input": {
++        "cut": "signed",
++        "evidence": "index",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T20",
++      "input": {
++        "cut": "signed",
++        "evidence": "index",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T21",
++      "input": {
++        "cut": "registered",
++        "evidence": "ok",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T22",
++      "input": {
++        "cut": "registered",
++        "evidence": "ok",
++        "repair": "no"
++      },
++      "expected": true
++    },
++    {
++      "id": "T23",
++      "input": {
++        "cut": "registered",
++        "evidence": "missing",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T24",
++      "input": {
++        "cut": "registered",
++        "evidence": "missing",
++        "repair": "no"
++      },
++      "expected": true
++    },
++    {
++      "id": "T25",
++      "input": {
++        "cut": "registered",
++        "evidence": "receipt",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T26",
++      "input": {
++        "cut": "registered",
++        "evidence": "receipt",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T27",
++      "input": {
++        "cut": "registered",
++        "evidence": "summary",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T28",
++      "input": {
++        "cut": "registered",
++        "evidence": "summary",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T29",
++      "input": {
++        "cut": "registered",
++        "evidence": "index",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T30",
++      "input": {
++        "cut": "registered",
++        "evidence": "index",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T31",
++      "input": {
++        "cut": "partial",
++        "evidence": "ok",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T32",
++      "input": {
++        "cut": "partial",
++        "evidence": "ok",
++        "repair": "no"
++      },
++      "expected": true
++    },
++    {
++      "id": "T33",
++      "input": {
++        "cut": "partial",
++        "evidence": "missing",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T34",
++      "input": {
++        "cut": "partial",
++        "evidence": "missing",
++        "repair": "no"
++      },
++      "expected": true
++    },
++    {
++      "id": "T35",
++      "input": {
++        "cut": "partial",
++        "evidence": "receipt",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T36",
++      "input": {
++        "cut": "partial",
++        "evidence": "receipt",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T37",
++      "input": {
++        "cut": "partial",
++        "evidence": "summary",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T38",
++      "input": {
++        "cut": "partial",
++        "evidence": "summary",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T39",
++      "input": {
++        "cut": "partial",
++        "evidence": "index",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T40",
++      "input": {
++        "cut": "partial",
++        "evidence": "index",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T41",
++      "input": {
++        "cut": "published",
++        "evidence": "ok",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T42",
++      "input": {
++        "cut": "published",
++        "evidence": "ok",
++        "repair": "no"
++      },
++      "expected": true
++    },
++    {
++      "id": "T43",
++      "input": {
++        "cut": "published",
++        "evidence": "missing",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T44",
++      "input": {
++        "cut": "published",
++        "evidence": "missing",
++        "repair": "no"
++      },
++      "expected": true
++    },
++    {
++      "id": "T45",
++      "input": {
++        "cut": "published",
++        "evidence": "receipt",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T46",
++      "input": {
++        "cut": "published",
++        "evidence": "receipt",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T47",
++      "input": {
++        "cut": "published",
++        "evidence": "summary",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T48",
++      "input": {
++        "cut": "published",
++        "evidence": "summary",
++        "repair": "no"
++      },
++      "expected": false
++    },
++    {
++      "id": "T49",
++      "input": {
++        "cut": "published",
++        "evidence": "index",
++        "repair": "yes"
++      },
++      "expected": true
++    },
++    {
++      "id": "T50",
++      "input": {
++        "cut": "published",
+         "evidence": "index",
+         "repair": "no"
+       },
+--- a/rc4/lab.py
++++ b/rc4/lab.py
+@@ -231,7 +231,13 @@
+     with ExitStack() as stack:
+         if a.action in durable:
+             volume=Path('/state')
+-            need(volume.is_mount() and not volume.is_symlink(),'DEDICATED_VOLUME_REQUIRED')
++            # Linux can mount a Docker volume on the same device as its parent.
++            # Verify the exact mount in this namespace. Do not accept an ordinary directory.
++            entries=Path('/proc/self/mountinfo').read_bytes().splitlines()
++            mounts=[row.split() for row in entries if row.split()[4]==b'/state']
++            need(len(mounts)==1 and b'rw' in mounts[0][5].split(b',') and volume.is_dir()
++                 and not volume.is_symlink() and volume.stat().st_uid==0
++                 and not volume.stat().st_mode&0o022,'DEDICATED_VOLUME_REQUIRED')
+             lock=stack.enter_context((volume/'lock').open('a+b'))
+             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+             base=volume/'site'
+--- a/SHA256SUMS
++++ b/SHA256SUMS
+@@ -11,9 +11,9 @@
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  applications/__init__.py
+ b21fad5c0f47fb6fcea98ec3001d0052a1f1f73c34714ded566e1f63cdecb801  applications/order.py
+ 78a25b4c16acf9ceb515fd1458f8791008b4e6f5caeff6cff465ff54022a6cd7  applications/setup.py
+-4a98aec33a58ec96dc74573b3e137865d634838b951ffb33c25fd6734be9f94c  assurance/baseline.json
++b55c9bf87bd269be1a7c6fa67fe21533623b24f3e5aff958cc91919160e9ec5d  assurance/baseline.json
+ 46635837aca7778b99d918f9bb6b19d5477ac03b77652b3b57b0666ce00900a8  assurance/candidate.json
+-28c4aa0d9f217d4f733c54d38a38974d58393ae1b3e5f3e38e4687fe7efe6feb  assurance/recovery.json
++b2fd4a5867b1607a1e57d64dd42b435a0d590cb2030069e12ea32ac0e24d30c3  assurance/recovery.json
+ 5c4de1176e836ff3d9bc7424675358308e0eba03dea150e8236aa3f1803520e4  audit.py
+ f398b3518bc4f47eb04c5ab0ed873eaac6d5cd1a6847f1c374d1f0ecb0bdee3a  audit32.py
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  conformance/__init__.py
+@@ -144,7 +144,7 @@
+ 90cc49a72905357335f52a1e335469504d67174e4db4b075675760fe34f3dc7b  rc4/core.py
+ f9c655b61e4ea12792fca425ea668a4235f623094675d2f2e729489723d629d3  rc4/drill.py
+ d1bd783229a2491d420151b2e4172c0cfdb7e9ef6f677349d15d2416bb708f6a  rc4/inside.py
+-f8b90486640181f9ac39640bd0736bbd394db00fdea2995f26d74784400ed58d  rc4/lab.py
++ce5ce198f40cba13475193f20ca1fc20d410f2842cad07d0ad4aac6edf2934f8  rc4/lab.py
+ 04a0af815af0e6d27004aec9be7686ac74fb2ef59eb48f46065e5bfcc9476c1d  rc4/offline.py
+ 17098418da1c9034396d87931cb0925e90621a1946c9dc3121e8351a91adf11e  rc4/recheck.py
+ 2b4639469593c8eae5497dd9798ab62cb09ae9ce905e01a018d46a2f8ab18b43  rc4/recovery.py
+@@ -261,7 +261,7 @@
+ 20d239c29cb6c17c814b24341db3bdcc8f0ca1533fd1f73edbfbe8a286323f0a  tools/test_migration.py
+ 815cfd13b9a38c648626f6941eefc1bec310f35f034c2f7e53289576c1bb27af  tools/test_recovery.py
+ 384750bc621c1cc0a3301efe862f92c6f50d06143bec6fbf260f4ec73f951274  tools/test_roles.py
+-7b27150eb173f2080ac2bf6082a6ecd4b9133b431e50d181e0ace13a87f9dfc6  tools/verify_model.py
++e6f253782ac6e3a03f469aefb052f2f51248d0a65182d0fd794f03690f30327c  tools/verify_model.py
+ 1f7772ea21512f8a532db995da09115a7aaf27bd60dea722daf86e9d8b3a26c1  tools/worker_check.py
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  trust32/__init__.py
+ 06a15af3a8584f42727828c1cb614703a563eb63141afcbd3461dde5079a3a74  trust32/protocol.py
