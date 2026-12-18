@@ -4,6 +4,8 @@ from pathlib import Path
 from copy import deepcopy
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+# Pin this kit's reference package before v3.0 adds its own reference/ to sys.path.
+import reference.preview
 from engine31.backend import select
 
 def verify(backend):

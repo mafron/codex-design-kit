@@ -49,7 +49,7 @@
     "guarded",
     "late"
   ],
-  "baseline_sha256": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
+  "baseline_sha256": "8c7e23f5bf77613b9ab900cf65459fe1b1d0cbd07a109db2aa38aebfefdad8d8",
   "changes": [
     {
       "input": {
@@ -453,6 +453,366 @@
       "id": "T10",
       "input": {
         "cut": "verified",
+        "evidence": "index",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T11",
+      "input": {
+        "cut": "signed",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T12",
+      "input": {
+        "cut": "signed",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T13",
+      "input": {
+        "cut": "signed",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T14",
+      "input": {
+        "cut": "signed",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T15",
+      "input": {
+        "cut": "signed",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T16",
+      "input": {
+        "cut": "signed",
+        "evidence": "receipt",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T17",
+      "input": {
+        "cut": "signed",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T18",
+      "input": {
+        "cut": "signed",
+        "evidence": "summary",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T19",
+      "input": {
+        "cut": "signed",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T20",
+      "input": {
+        "cut": "signed",
+        "evidence": "index",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T21",
+      "input": {
+        "cut": "registered",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T22",
+      "input": {
+        "cut": "registered",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T23",
+      "input": {
+        "cut": "registered",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T24",
+      "input": {
+        "cut": "registered",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T25",
+      "input": {
+        "cut": "registered",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T26",
+      "input": {
+        "cut": "registered",
+        "evidence": "receipt",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T27",
+      "input": {
+        "cut": "registered",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T28",
+      "input": {
+        "cut": "registered",
+        "evidence": "summary",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T29",
+      "input": {
+        "cut": "registered",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T30",
+      "input": {
+        "cut": "registered",
+        "evidence": "index",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T31",
+      "input": {
+        "cut": "partial",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T32",
+      "input": {
+        "cut": "partial",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T33",
+      "input": {
+        "cut": "partial",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T34",
+      "input": {
+        "cut": "partial",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T35",
+      "input": {
+        "cut": "partial",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T36",
+      "input": {
+        "cut": "partial",
+        "evidence": "receipt",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T37",
+      "input": {
+        "cut": "partial",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T38",
+      "input": {
+        "cut": "partial",
+        "evidence": "summary",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T39",
+      "input": {
+        "cut": "partial",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T40",
+      "input": {
+        "cut": "partial",
+        "evidence": "index",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T41",
+      "input": {
+        "cut": "published",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T42",
+      "input": {
+        "cut": "published",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T43",
+      "input": {
+        "cut": "published",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T44",
+      "input": {
+        "cut": "published",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T45",
+      "input": {
+        "cut": "published",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T46",
+      "input": {
+        "cut": "published",
+        "evidence": "receipt",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T47",
+      "input": {
+        "cut": "published",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T48",
+      "input": {
+        "cut": "published",
+        "evidence": "summary",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T49",
+      "input": {
+        "cut": "published",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T50",
+      "input": {
+        "cut": "published",
         "evidence": "index",
         "repair": "no"
       },

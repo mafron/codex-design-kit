@@ -10,7 +10,7 @@
       "allow": false
     },
     {
-      "id": "R1",
+      "id": "R2",
       "when": {
         "repair": "no"
       },

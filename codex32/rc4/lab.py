@@ -231,7 +231,13 @@ def main():
     with ExitStack() as stack:
         if a.action in durable:
             volume=Path('/state')
-            need(volume.is_mount() and not volume.is_symlink(),'DEDICATED_VOLUME_REQUIRED')
+            # Linux can mount a Docker volume on the same device as its parent.
+            # Verify the exact mount in this namespace. Do not accept an ordinary directory.
+            entries=Path('/proc/self/mountinfo').read_bytes().splitlines()
+            mounts=[row.split() for row in entries if row.split()[4]==b'/state']
+            need(len(mounts)==1 and b'rw' in mounts[0][5].split(b',') and volume.is_dir()
+                 and not volume.is_symlink() and volume.stat().st_uid==0
+                 and not volume.stat().st_mode&0o022,'DEDICATED_VOLUME_REQUIRED')
             lock=stack.enter_context((volume/'lock').open('a+b'))
             fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
             base=volume/'site'
