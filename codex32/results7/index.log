@@ -1,0 +1,18 @@
+test_cancel_wrong_ticket (__main__.Index.test_cancel_wrong_ticket) ... ok
+test_changed_after_registration (__main__.Index.test_changed_after_registration) ... ok
+test_changed_after_signing (__main__.Index.test_changed_after_signing) ... ok
+test_conflict_prevents_cancel (__main__.Index.test_conflict_prevents_cancel) ... ok
+test_event_key (__main__.Index.test_event_key) ... ok
+test_event_ticket (__main__.Index.test_event_ticket) ... ok
+test_extra_registered (__main__.Index.test_extra_registered) ... ok
+test_missing_cancel_index (__main__.Index.test_missing_cancel_index) ... ok
+test_open_wrong_request (__main__.Index.test_open_wrong_request) ... ok
+test_previous_gap_before_next_signature (__main__.Index.test_previous_gap_before_next_signature) ... ok
+test_previous_signature_reused (__main__.Index.test_previous_signature_reused) ... ok
+test_revocation_is_registered (__main__.Index.test_revocation_is_registered) ... ok
+test_unknown_state (__main__.Index.test_unknown_state) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.801s
+
+OK

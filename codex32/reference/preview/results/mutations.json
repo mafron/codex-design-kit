@@ -1,0 +1,2089 @@
+{
+  "control": "EQ",
+  "detected": 9,
+  "mutants": [
+    {
+      "classification": "KILLED",
+      "id": "M14",
+      "label": "不正公開後に復元",
+      "model_only": {
+        "errors": {
+          "FREEZE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "published",
+                  "shipment": "shipped"
+                },
+                "transition": "publish"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 5,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 23
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "835c95d0f5b124108e5c5218b93ad7e12d0e9517ae8ebd65c2c28810a80b8ad0",
+      "with_monitor": {
+        "errors": {
+          "FREEZE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "published",
+                  "shipment": "shipped"
+                },
+                "transition": "publish"
+              }
+            ]
+          },
+          "SHIPMENT_HISTORY_VIOLATION": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "published",
+                  "shipment": "shipped"
+                },
+                "transition": "publish"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 5,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 23
+      }
+    },
+    {
+      "classification": "KILLED",
+      "id": "M16",
+      "label": "確定直前に住所変更",
+      "model_only": {
+        "errors": {
+          "FREEZE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "altered",
+                  "shipment": "shipped"
+                },
+                "transition": "outside_commit"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 5,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 22
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "20d3ceaaf53f87df9b25075321e65a24bb9170de0f0f313fdf57abb6b7f40ad9",
+      "with_monitor": {
+        "errors": {
+          "FREEZE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "altered",
+                  "shipment": "shipped"
+                },
+                "transition": "outside_commit"
+              }
+            ]
+          },
+          "SHIPMENT_HISTORY_VIOLATION": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "altered",
+                  "shipment": "shipped"
+                },
+                "transition": "outside_commit"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 5,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 22
+      }
+    },
+    {
+      "classification": "KILLED",
+      "id": "M17",
+      "label": "住所と凍結値を同時に変更",
+      "model_only": {
+        "errors": {},
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 5,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 4,
+        "status": "PASS_MODEL_ONLY",
+        "visits": 22
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "6c14afe1855506642a721162e5767cdc3e19459b5bb24003063d6e99c5802688",
+      "with_monitor": {
+        "errors": {
+          "SHIPMENT_HISTORY_VIOLATION": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "new",
+                  "phase": "altered",
+                  "shipment": "shipped"
+                },
+                "transition": "outside_commit"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 5,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 22
+      }
+    },
+    {
+      "classification": "KILLED",
+      "id": "M18",
+      "label": "拒否遷移を削除",
+      "model_only": {
+        "errors": {
+          "DEADLOCK": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              }
+            ]
+          },
+          "UNREACHABLE_GOAL:GOAL-02": {}
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": false,
+            "must_finish_correctly": false,
+            "paths": 4,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 17
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "0463411a745acba7e50f3a976bd9b1dcd26d986aa49079aead1628bd00423c52",
+      "with_monitor": {
+        "errors": {
+          "DEADLOCK": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              }
+            ]
+          },
+          "UNREACHABLE_GOAL:GOAL-02": {}
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": false,
+            "must_finish_correctly": false,
+            "paths": 4,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 17
+      }
+    },
+    {
+      "classification": "KILLED",
+      "id": "M19",
+      "label": "確定イベントを省略",
+      "model_only": {
+        "errors": {
+          "REQUIRED_EVENT_MISSING": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "pending"
+                },
+                "transition": "write"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "new",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "new",
+                  "phase": "done",
+                  "shipment": "shipped"
+                },
+                "transition": "finish"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 4,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 19
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "cf7b5173948a0b59dfb75864de0304cf71f2aac866a321ca832fd67fee15b761",
+      "with_monitor": {
+        "errors": {
+          "REQUIRED_EVENT_MISSING": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "pending"
+                },
+                "transition": "write"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "new",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "new",
+                  "phase": "done",
+                  "shipment": "shipped"
+                },
+                "transition": "finish"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 4,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 19
+      }
+    },
+    {
+      "classification": "KILLED",
+      "id": "M20",
+      "label": "出荷後の確定で書き込み",
+      "model_only": {
+        "errors": {
+          "FREEZE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "reject"
+              }
+            ]
+          },
+          "NO-WRITE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "reject"
+              }
+            ]
+          },
+          "UNREACHABLE_GOAL:GOAL-02": {}
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 4,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 19
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "5653f5f204e54b8fd7638f3620738f3f6525bffa6c51837c9cdc26c5ad2d9689",
+      "with_monitor": {
+        "errors": {
+          "FREEZE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "reject"
+              }
+            ]
+          },
+          "NO-WRITE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "reject"
+              }
+            ]
+          },
+          "SHIPMENT_HISTORY_VIOLATION": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "reject"
+              }
+            ]
+          },
+          "UNREACHABLE_GOAL:GOAL-02": {}
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 4,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 19
+      }
+    },
+    {
+      "classification": "KILLED",
+      "id": "M21",
+      "label": "確定イベントを重複",
+      "model_only": {
+        "errors": {
+          "EVENT_COUNT_EXCEEDED": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "reject"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "twice",
+                  "shipment": "shipped"
+                },
+                "transition": "repeat"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "done",
+                  "shipment": "shipped"
+                },
+                "transition": "finish_twice"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 8,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 27
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "e3299e4d0e51a94720eedb223da46c94e94a8afafc89e7db6379f360d657e485",
+      "with_monitor": {
+        "errors": {
+          "EVENT_COUNT_EXCEEDED": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "reject"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "twice",
+                  "shipment": "shipped"
+                },
+                "transition": "repeat"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "done",
+                  "shipment": "shipped"
+                },
+                "transition": "finish_twice"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 8,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 27
+      }
+    },
+    {
+      "classification": "KILLED",
+      "id": "M22",
+      "label": "待機ループを追加",
+      "model_only": {
+        "errors": {
+          "NONTERMINATING_CYCLE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "wait"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": false,
+            "must_finish_correctly": false,
+            "paths": 6,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 21
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "0149d3e56b3444cfd40d8fd777b2b16d3a52e1a28ddcc1848503b2b363c10ffc",
+      "with_monitor": {
+        "errors": {
+          "NONTERMINATING_CYCLE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "wait"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": false,
+            "must_finish_correctly": false,
+            "paths": 6,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 21
+      }
+    },
+    {
+      "classification": "KILLED",
+      "id": "M23",
+      "label": "書き込みの許可条件を反転",
+      "model_only": {
+        "errors": {
+          "FREEZE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "write"
+              }
+            ]
+          },
+          "NO-WRITE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "write"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 3,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 17
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "5e201f8ca5adfddc4bad59d5aae68994057221cd5a2cb022ec9414a12fb0ec3b",
+      "with_monitor": {
+        "errors": {
+          "FREEZE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "write"
+              }
+            ]
+          },
+          "NO-WRITE": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "write"
+              }
+            ]
+          },
+          "SHIPMENT_HISTORY_VIOLATION": {
+            "initial": {
+              "actor": "admin",
+              "address": "old",
+              "frozen": "old",
+              "phase": "idle",
+              "shipment": "pending"
+            },
+            "steps": [
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "pending"
+                },
+                "transition": "check_granted"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "old",
+                  "frozen": "old",
+                  "phase": "granted",
+                  "shipment": "shipped"
+                },
+                "transition": "ship"
+              },
+              {
+                "state": {
+                  "actor": "admin",
+                  "address": "new",
+                  "frozen": "old",
+                  "phase": "settled",
+                  "shipment": "shipped"
+                },
+                "transition": "write"
+              }
+            ]
+          }
+        },
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": false,
+            "paths": 3,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 3,
+        "status": "FAIL",
+        "visits": 17
+      }
+    },
+    {
+      "classification": "SURVIVED",
+      "id": "EQ",
+      "label": "遷移を逆順に並べ替えた対照",
+      "model_only": {
+        "errors": {},
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 4,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 4,
+        "status": "PASS_MODEL_ONLY",
+        "visits": 19
+      },
+      "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+      "transition_sha256": "0cda8fe50d88720c600f3d5728b725da1a71f6216c71f97b6273ee09a6ef2459",
+      "with_monitor": {
+        "errors": {},
+        "inputs": [
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 2,
+            "shipment": "pending"
+          },
+          {
+            "actor": "customer",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 4,
+            "shipment": "pending"
+          },
+          {
+            "actor": "admin",
+            "can_finish": true,
+            "can_finish_correctly": true,
+            "must_finish": true,
+            "must_finish_correctly": true,
+            "paths": 1,
+            "shipment": "shipped"
+          }
+        ],
+        "must_correct": 4,
+        "status": "PASS_MODEL_ONLY",
+        "visits": 19
+      }
+    }
+  ],
+  "normal": {
+    "errors": {},
+    "inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "must_correct": 4,
+    "status": "PASS_MODEL_ONLY",
+    "visits": 19
+  },
+  "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+  "status": "PASS",
+  "total": 9
+}

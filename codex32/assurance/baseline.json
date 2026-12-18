@@ -1,0 +1,20 @@
+{
+  "id": "BR-107",
+  "requires": "REQ-107",
+  "rules": [
+    {
+      "id": "R1",
+      "when": {
+        "repair": "yes"
+      },
+      "allow": false
+    },
+    {
+      "id": "R1",
+      "when": {
+        "repair": "no"
+      },
+      "allow": false
+    }
+  ]
+}

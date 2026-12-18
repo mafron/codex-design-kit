@@ -1,0 +1,26 @@
+test_bad_event (__main__.Evidence.test_bad_event) ... ok
+test_bad_journal (__main__.Evidence.test_bad_journal) ... ok
+test_bad_proposal (__main__.Evidence.test_bad_proposal) ... ok
+test_bad_signature (__main__.Evidence.test_bad_signature) ... ok
+test_block_new_issue (__main__.Evidence.test_block_new_issue) ... ok
+test_cancel_conflict_no_overwrite (__main__.Evidence.test_cancel_conflict_no_overwrite) ... ok
+test_conflicting_published (__main__.Evidence.test_conflicting_published) ... ok
+test_foreign_receipt (__main__.Evidence.test_foreign_receipt) ... ok
+test_incomplete_publication (__main__.Evidence.test_incomplete_publication) ... ok
+test_journal_absent (__main__.Evidence.test_journal_absent) ... ok
+test_missing_record (__main__.Evidence.test_missing_record) ... ok
+test_mixed_gap (__main__.Evidence.test_mixed_gap) ... ok
+test_no_ticket (__main__.Evidence.test_no_ticket) ... ok
+test_payload (__main__.Evidence.test_payload) ... ok
+test_restore_both (__main__.Evidence.test_restore_both) ... ok
+test_restore_one (__main__.Evidence.test_restore_one) ... ok
+test_restore_two (__main__.Evidence.test_restore_two) ... ok
+test_reuse (__main__.Evidence.test_reuse) ... ok
+test_stale_challenge (__main__.Evidence.test_stale_challenge) ... ok
+test_three_crashes (__main__.Evidence.test_three_crashes) ... ok
+test_wrong_head (__main__.Evidence.test_wrong_head) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.267s
+
+OK

@@ -1,0 +1,40 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3.1 ｜ モデルと実装の適合性</title><style>
+body{background:#f4f6f9;color:#18314a;font:15px/1.7 system-ui,sans-serif;margin:0}
+main{max-width:980px;margin:auto;padding:34px 4%}h1{font-size:clamp(22px,4vw,32px);margin:10px 0}
+small,b{color:#006a61;font-weight:700}h2{font-size:20px;margin-top:28px}
+table{width:100%;border-collapse:collapse;background:white}td,th{padding:9px 12px;text-align:left;border-bottom:1px solid #dce4eb}
+th{background:#183655;color:white}section{overflow:auto}code{font:13px monospace}
+article{background:white;padding:14px 20px;border-left:4px solid #05796e}
+details{background:white;margin:5px 0;padding:10px}summary{cursor:pointer}
+pre{white-space:pre-wrap;font-size:13px}strong{color:#9c361a}
+</style><main><small>CODEX DESIGN KIT　/　3.1　　REQ-014</small>
+<h1>確定と取消を漏れなく観測できたか</h1><article>実行結果　<b>PASS</b>　<code>RUN-81d61d5369ee4117825ed4517bb10f1d</code></article><p>モデル判定の実行元　<code>engine31.graph</code>。統合承認は BLOCKED。数値は同梱の試験集合の結果です。</p><article>不正な設定の拒否　<b>6 / 6</b>　　確定・取消の観測　<b>6 / 6</b>　　不完全な証拠の検出　<b>6 / 6</b></article><h2>01　SQLite の境界記録</h2><section><table><tr><th>経路</th><th>操作</th><th>記録数</th><th>別接続での住所</th></tr><tr><td>EXPLICIT</td><td>COMMIT</td><td>1</td><td>new</td></tr><tr><td>EXPLICIT</td><td>ROLLBACK</td><td>1</td><td>old</td></tr><tr><td>SQL</td><td>COMMIT</td><td>1</td><td>new</td></tr><tr><td>SQL</td><td>ROLLBACK</td><td>1</td><td>old</td></tr><tr><td>CONTEXT_MANAGER</td><td>COMMIT</td><td>1</td><td>new</td></tr><tr><td>CONTEXT_MANAGER</td><td>ROLLBACK</td><td>1</td><td>old</td></tr></table></section><h2>02　中間の記録を削除した場合</h2><article>観測の判定　<strong>BLOCKED</strong>　<code>DB_MISMATCH / OBSERVATION_HASH_MISMATCH / OBSERVATION_INCOMPLETE</code></article><p>DBの更新履歴の差は残ります。途中の住所を別接続で読んだ証拠が欠けたため、公開状態の違反については判定を保留します。</p><h2>03　履歴監視の効果</h2><p>参照検証器との一致は 22 / 22 パターン。各パターンで4入力の4指標と判定を照合しました。</p><article>FREEZE のみ　<b>8 / 9</b> 件の異常モデルを検出</article><article>独立履歴あり　<b>9 / 9</b> 件の異常モデルを検出</article><details><summary>第17ケース　住所と凍結値を同時に変更したときの代表反例</summary><pre>[
+  {
+    &quot;code&quot;: &quot;INVARIANT_FAILED&quot;,
+    &quot;id&quot;: &quot;v31hist_0_freeze&quot;,
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;,
+      &quot;v31hist_0_0&quot;: &quot;old&quot;,
+      &quot;v31hist_0_1&quot;: &quot;pending&quot;
+    },
+    &quot;trace&quot;: [
+      &quot;check_granted&quot;,
+      &quot;ship&quot;,
+      &quot;outside_commit&quot;
+    ],
+    &quot;state&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;address&quot;: &quot;new&quot;,
+      &quot;frozen&quot;: &quot;new&quot;,
+      &quot;phase&quot;: &quot;altered&quot;,
+      &quot;shipment&quot;: &quot;shipped&quot;,
+      &quot;v31hist_0_0&quot;: &quot;old&quot;,
+      &quot;v31hist_0_1&quot;: &quot;shipped&quot;
+    }
+  }
+]</pre></details><h2>04　HTTP・SQLite の実行結果</h2><p>基本4入力、出荷との競合、更新後の出荷、再送をそれぞれ検査しました。異常を注入した実装は FAIL が期待結果です。</p><section><table><tr><th>実装</th><th>実測</th><th>不一致 / 7</th><th>診断</th></tr><tr><td>正常</td><td><code>PASS_IMPLEMENTATION</code></td><td>0</td><td><code>—</code></td></tr><tr><td>再判定の欠落</td><td><code>FAIL</code></td><td>1</td><td><code>DB_MISMATCH, PUBLISHED_CHANGE, RESPONSE_MISMATCH</code></td></tr><tr><td>誤った応答</td><td><code>FAIL</code></td><td>3</td><td><code>RESPONSE_MISMATCH</code></td></tr><tr><td>書き込み省略</td><td><code>FAIL</code></td><td>4</td><td><code>DB_MISMATCH, RESPONSE_MISMATCH</code></td></tr><tr><td>通知重複</td><td><code>FAIL</code></td><td>3</td><td><code>DB_MISMATCH</code></td></tr><tr><td>公開後の復元</td><td><code>FAIL</code></td><td>1</td><td><code>DB_MISMATCH, PUBLISHED_CHANGE</code></td></tr><tr><td>二重処理</td><td><code>FAIL</code></td><td>1</td><td><code>DB_MISMATCH, RESPONSE_MISMATCH</code></td></tr><tr><td>真偽値の応答</td><td><code>FAIL</code></td><td>7</td><td><code>API_SCHEMA, RESPONSE_MISMATCH</code></td></tr><tr><td>取引内の復元</td><td><code>FAIL</code></td><td>1</td><td><code>DB_MISMATCH</code></td></tr><tr><td>ロールバック</td><td><code>PASS_IMPLEMENTATION</code></td><td>0</td><td><code>—</code></td></tr></table></section><h2>05　DB の履歴と外部公開の違い</h2><section><table><tr><th>試験</th><th>境界ごとの別接続の読み取り</th><th>残った更新行数</th></tr><tr><td>正常</td><td><code>COMMIT old → COMMIT old</code></td><td>1</td></tr><tr><td>取引内の復元</td><td><code>COMMIT old → COMMIT old</code></td><td>3</td></tr><tr><td>公開後の復元</td><td><code>COMMIT old → COMMIT new → COMMIT old</code></td><td>3</td></tr><tr><td>ロールバック</td><td><code>COMMIT old → ROLLBACK old → COMMIT old</code></td><td>1</td></tr></table></section><p>出荷更新も1行に数えます。取引内の復元は変更履歴の差として検出します。別接続で確定済みの不正変更を観測したときだけ PUBLISHED_CHANGE を付けます。</p><article>観測対象は計測用の接続経由の確定・取消直後と指定された読み取り時点です。接続外の書き手や観測間の全状態は保証しません。HTTP の応答と DB の契約はサンプル向けの仮定です。</article><article>通常更新と再送の入れ替え試験　別ケースの観測証拠を検出</article></main></html>

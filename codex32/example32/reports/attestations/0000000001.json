@@ -1,0 +1,63 @@
+{
+  "payload": {
+    "artifacts": {
+      "policy_sha256": "37d711744c641e5aa5efdb51155f8ae9f842d535208d0cf87e2d5bc54686eb19",
+      "subject_sha256": "8258d799740c947dcfa007c98d77a3d805121af99c9b8e32ec6c4708c51d6789",
+      "verifier_sha256": "f62537db7d1c002304491d644afe6acca322f1109913901a4a1b038c7a7a7c33"
+    },
+    "chain_id": "f88e3ae615f645589267cd9c667aaf8d",
+    "evidence_version": "3.2",
+    "execution": {
+      "environment_id": "local-bundled-simulation",
+      "finished_at": "2026-12-13T13:29:58.369047+00:00",
+      "negative_probe": false,
+      "started_at": "2026-12-13T13:29:56.292353+00:00"
+    },
+    "files": {
+      "bool_reply.json": "980783241582481235c506adecbc03dfc07d44d938e0db84e8bc6ac817e9217b",
+      "correct.json": "6ddb5b8cc71230ee5d73a4746f7d8d9fc8e4c3f00d8ee4a41b332874091fc02c",
+      "differential.json": "4661ace440fa8c339d7b8d1e49bc6bc47c81e426eb446ea668d54a3816c527c0",
+      "double_apply.json": "2825a1cca28d890ae3042556a66cc7a2e4e8904ff0a5ddb43c9c96cc503d5ecb",
+      "extra_notice.json": "2cfa03f2bfa5a4397c76ada613d09b430f69f20e6e2bebc54312256bd2a1b45b",
+      "instrumented-spec.json": "ffa7e0ef10e061e26c56c840089408ef4b641c88038284ac161607bf8509e2f6",
+      "internal_restore.json": "ab7c8c085f07c7503501db7e32b5df8e677cb057fbf0c7bf4b84d9c8e7608b9b",
+      "missing_write.json": "f590d9bd2c8ecf8405e00396b67b1e9a7f8a70e98cee64ce98d75e17c66ed9d5",
+      "mix-check.json": "e95a9e5504863e10647acf3817c1a5facb3c6f819489f2d1efe8461cad98b6f9",
+      "publish_restore.json": "9c9a5003767af1efa06b377a722d34987b80b68de0022b8a19a96c105afdcce1",
+      "rc2-checks.json": "4d3bbc39d3040aaded5af2abd0700bfadfac3f9fb4880f4feb41a3ab10ad925c",
+      "replay.json": "8a91120325e93e82a88a2cfdb1a4032032e1e6ccdc162620f1527feee4a12c8d",
+      "review.html": "53455aa917da4ca41c1e9175b6f38eb8ebb1502ab78beda836394dd01154503b",
+      "rollback.json": "b16fc266b4f234d538add52e15234ea722a0c704ebf3db0be778a91b110d9e0a",
+      "stale.json": "bbf7150efe7b98170ce17085194e158be82c9a6dfa3c9bf8bcb00343bffe0367",
+      "summary.json": "caefc1b8502c1640e1fdfdab46ff5a7604a5b51ed9cba639a0e39efbd61b4796",
+      "wrong_reply.json": "96e1aa0cd985046e084434b9151b8c889353e92f0e9794dbe6b301bf5265a543"
+    },
+    "issued_at": "2026-12-13T13:29:58.706918+00:00",
+    "key_id": "8cda71471c5421272f9bd4d003c1e0d979533164690283e717b4afaaec539e6e",
+    "kind": "RUN",
+    "pointer": {
+      "final": true,
+      "manifest": "runs/RUN-1421f8334bef4de9895f4b0994e8f845/manifest.json",
+      "manifest_sha256": "93ac73e525c8b4a5f193d09ea48d439224c53443e2ee87f9f6b78c8ed8a18619",
+      "review": "runs/RUN-1421f8334bef4de9895f4b0994e8f845/review.html",
+      "run_id": "RUN-1421f8334bef4de9895f4b0994e8f845",
+      "status": "PASS",
+      "summary": "runs/RUN-1421f8334bef4de9895f4b0994e8f845/summary.json"
+    },
+    "previous_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "replay": {
+      "cases": 70,
+      "files": 17,
+      "hashes_verified": true,
+      "implementation": "EXECUTED",
+      "integration": "BLOCKED",
+      "replay": "MATCH",
+      "run_id": "RUN-1421f8334bef4de9895f4b0994e8f845",
+      "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9",
+      "status": "PASS"
+    },
+    "run_id": "RUN-1421f8334bef4de9895f4b0994e8f845",
+    "sequence": 1
+  },
+  "signature": "c1bheEAmIS3mxCnylDtk9uqMAh54WccibH9G3sHqllybN9A/QodhnSXo8tHch2EO2bubZrUzb1v2rzeYIr3OBw=="
+}

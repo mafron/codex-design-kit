@@ -1,0 +1,9 @@
+{
+  "final": true,
+  "manifest": "runs/RUN-b6bd6119b3e24604a83afb0dc6df4789/manifest.json",
+  "manifest_sha256": "587341e4b37ee0ab79f23e87c8f6c0f62fef18540447ca804e3bb440c70488e3",
+  "review": "runs/RUN-b6bd6119b3e24604a83afb0dc6df4789/review.html",
+  "run_id": "RUN-b6bd6119b3e24604a83afb0dc6df4789",
+  "status": "PASS",
+  "summary": "runs/RUN-b6bd6119b3e24604a83afb0dc6df4789/summary.json"
+}

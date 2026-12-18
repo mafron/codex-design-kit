@@ -1,0 +1,33 @@
+RECONSTRUCTED regression suite / original RC2 NOT RUN
+test_blocked_revoked (__main__.Live.test_blocked_revoked) ... ok
+test_bound_limit (__main__.Live.test_bound_limit) ... ok
+test_checkpoint_basis (__main__.Live.test_checkpoint_basis) ... ok
+test_checkpoint_deleted (__main__.Live.test_checkpoint_deleted) ... ok
+test_head_only_rollback (__main__.Live.test_head_only_rollback) ... ok
+test_live_basis (__main__.Live.test_live_basis) ... ok
+test_no_downgrade (__main__.Live.test_no_downgrade) ... ok
+test_repeated (__main__.Live.test_repeated) ... ok
+test_store_rollback (__main__.Live.test_store_rollback) ... ok
+test_all_140 (__main__.Retention.test_all_140) ... ok
+test_bad_event (__main__.Retention.test_bad_event) ... ok
+test_bad_receipt (__main__.Retention.test_bad_receipt) ... ok
+test_extra (__main__.Retention.test_extra) ... ok
+test_extra_dir (__main__.Retention.test_extra_dir) ... ok
+test_file_only (__main__.Retention.test_file_only) ... ok
+test_inflight_change (__main__.Retention.test_inflight_change) ... ok
+test_link (__main__.Retention.test_link) ... ok
+test_manifest (__main__.Retention.test_manifest) ... ok
+test_missing_both (__main__.Retention.test_missing_both) ... ok
+test_missing_latest (__main__.Retention.test_missing_latest) ... ok
+test_missing_old (__main__.Retention.test_missing_old) ... ok
+test_mixed_run (__main__.Retention.test_mixed_run) ... ok
+test_no_pin (__main__.Retention.test_no_pin) ... ok
+test_old_pointer (__main__.Retention.test_old_pointer) ... ok
+test_replay_fails (__main__.Retention.test_replay_fails) ... ok
+test_whole_directory (__main__.Retention.test_whole_directory) ... ok
+test_wrong_pin (__main__.Retention.test_wrong_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 19.709s
+
+OK

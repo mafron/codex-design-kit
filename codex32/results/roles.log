@@ -1,0 +1,31 @@
+test_expected_matrix (__main__.Access.test_expected_matrix) ... ok
+test_identity (__main__.Access.test_identity) ... ok
+test_missing_is_not_denied (__main__.Access.test_missing_is_not_denied) ... ok
+test_missing_isolation (__main__.Access.test_missing_isolation) ... ok
+test_open_preserves_bytes (__main__.Access.test_open_preserves_bytes) ... ok
+test_payload_path (__main__.Access.test_payload_path) ... ok
+test_uid_collision (__main__.Access.test_uid_collision) ... ok
+test_worker_writable (__main__.Access.test_worker_writable) ... ok
+test_zero_uid (__main__.Access.test_zero_uid) ... ok
+test_again (__main__.ProtocolFixture.test_again) ... ok
+test_approval (__main__.ProtocolFixture.test_approval) ... ok
+test_binding (__main__.ProtocolFixture.test_binding) ... ok
+test_duplicate_key (__main__.ProtocolFixture.test_duplicate_key) ... ok
+test_duplicate_revoke (__main__.ProtocolFixture.test_duplicate_revoke) ... ok
+test_first (__main__.ProtocolFixture.test_first) ... ok
+test_missing_authorization (__main__.ProtocolFixture.test_missing_authorization) ... ok
+test_no_fallback (__main__.ProtocolFixture.test_no_fallback) ... ok
+test_no_secrets (__main__.ProtocolFixture.test_no_secrets) ... ok
+test_other_root (__main__.ProtocolFixture.test_other_root) ... ok
+test_permit (__main__.ProtocolFixture.test_permit) ... ok
+test_public_only (__main__.ProtocolFixture.test_public_only) ... ok
+test_revoked (__main__.ProtocolFixture.test_revoked) ... ok
+test_role_proof_incomplete (__main__.ProtocolFixture.test_role_proof_incomplete) ... ok
+test_stale_code (__main__.ProtocolFixture.test_stale_code) ... ok
+test_stale_role_proof (__main__.ProtocolFixture.test_stale_role_proof) ... ok
+test_wrong_pin (__main__.ProtocolFixture.test_wrong_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.753s
+
+OK

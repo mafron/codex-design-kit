@@ -1,0 +1,380 @@
+[
+  {
+    "case": "normal",
+    "profile": "original",
+    "reference": "aac605f77121c33aea42049b3ca4ead27543426660c4d3a804bb9dff4b93acc4",
+    "report": {
+      "errors": {},
+      "inputs": [
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 2,
+          "shipment": "pending"
+        },
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 4,
+          "shipment": "pending"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        }
+      ],
+      "must_correct": 4,
+      "status": "PASS_MODEL_ONLY",
+      "visits": 19
+    }
+  },
+  {
+    "case": "M14",
+    "profile": "original",
+    "reference": "aac605f77121c33aea42049b3ca4ead27543426660c4d3a804bb9dff4b93acc4",
+    "report": {
+      "errors": {},
+      "inputs": [
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 2,
+          "shipment": "pending"
+        },
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 5,
+          "shipment": "pending"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        }
+      ],
+      "must_correct": 4,
+      "status": "PASS_MODEL_ONLY",
+      "visits": 23
+    }
+  },
+  {
+    "case": "M16",
+    "profile": "original",
+    "reference": "aac605f77121c33aea42049b3ca4ead27543426660c4d3a804bb9dff4b93acc4",
+    "report": {
+      "errors": {},
+      "inputs": [
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 2,
+          "shipment": "pending"
+        },
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 5,
+          "shipment": "pending"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        }
+      ],
+      "must_correct": 4,
+      "status": "PASS_MODEL_ONLY",
+      "visits": 22
+    }
+  },
+  {
+    "case": "normal",
+    "profile": "freeze",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "report": {
+      "errors": {},
+      "inputs": [
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 2,
+          "shipment": "pending"
+        },
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 4,
+          "shipment": "pending"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        }
+      ],
+      "must_correct": 4,
+      "status": "PASS_MODEL_ONLY",
+      "visits": 19
+    }
+  },
+  {
+    "case": "M14",
+    "profile": "freeze",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "report": {
+      "errors": {
+        "FREEZE": {
+          "initial": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "steps": [
+            {
+              "state": {
+                "actor": "admin",
+                "address": "old",
+                "frozen": "old",
+                "phase": "granted",
+                "shipment": "pending"
+              },
+              "transition": "check_granted"
+            },
+            {
+              "state": {
+                "actor": "admin",
+                "address": "old",
+                "frozen": "old",
+                "phase": "granted",
+                "shipment": "shipped"
+              },
+              "transition": "ship"
+            },
+            {
+              "state": {
+                "actor": "admin",
+                "address": "new",
+                "frozen": "old",
+                "phase": "published",
+                "shipment": "shipped"
+              },
+              "transition": "publish"
+            }
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 2,
+          "shipment": "pending"
+        },
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": false,
+          "paths": 5,
+          "shipment": "pending"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        }
+      ],
+      "must_correct": 3,
+      "status": "FAIL",
+      "visits": 23
+    }
+  },
+  {
+    "case": "M16",
+    "profile": "freeze",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "report": {
+      "errors": {
+        "FREEZE": {
+          "initial": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "steps": [
+            {
+              "state": {
+                "actor": "admin",
+                "address": "old",
+                "frozen": "old",
+                "phase": "granted",
+                "shipment": "pending"
+              },
+              "transition": "check_granted"
+            },
+            {
+              "state": {
+                "actor": "admin",
+                "address": "old",
+                "frozen": "old",
+                "phase": "granted",
+                "shipment": "shipped"
+              },
+              "transition": "ship"
+            },
+            {
+              "state": {
+                "actor": "admin",
+                "address": "new",
+                "frozen": "old",
+                "phase": "altered",
+                "shipment": "shipped"
+              },
+              "transition": "outside_commit"
+            }
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 2,
+          "shipment": "pending"
+        },
+        {
+          "actor": "customer",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": false,
+          "paths": 5,
+          "shipment": "pending"
+        },
+        {
+          "actor": "admin",
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "must_finish": true,
+          "must_finish_correctly": true,
+          "paths": 1,
+          "shipment": "shipped"
+        }
+      ],
+      "must_correct": 3,
+      "status": "FAIL",
+      "visits": 22
+    }
+  }
+]

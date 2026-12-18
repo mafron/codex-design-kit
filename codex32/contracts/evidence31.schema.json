@@ -1,0 +1,596 @@
+{
+  "type": "object",
+  "required": [
+    "evidence_version",
+    "scope",
+    "mode",
+    "backend",
+    "model_report",
+    "sha256",
+    "implementation",
+    "status",
+    "integration",
+    "cases",
+    "run_id"
+  ],
+  "properties": {
+    "evidence_version": {
+      "enum": [
+        "3.1"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "LOCAL_HTTP_SQLITE"
+      ]
+    },
+    "mode": {
+      "type": "string"
+    },
+    "backend": {
+      "type": "string"
+    },
+    "model_report": {
+      "type": "object",
+      "required": [
+        "status",
+        "checks"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "FAIL",
+            "BLOCKED",
+            "PASS_MODEL_ONLY"
+          ]
+        },
+        "checks": {
+          "type": "object",
+          "required": [
+            "real_application"
+          ],
+          "properties": {
+            "real_application": {
+              "enum": [
+                "NOT_RUN"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "sha256": {
+      "type": "object",
+      "required": [
+        "spec",
+        "compiled",
+        "baseline",
+        "candidate",
+        "binding",
+        "history",
+        "api",
+        "subject"
+      ],
+      "properties": {
+        "spec": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "compiled": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "baseline": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "candidate": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "binding": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "history": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "api": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "subject": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "implementation": {
+      "enum": [
+        "NOT_RUN",
+        "FAIL",
+        "BLOCKED",
+        "PASS_IMPLEMENTATION"
+      ]
+    },
+    "status": {
+      "enum": [
+        "FAIL",
+        "BLOCKED",
+        "PASS_IMPLEMENTATION"
+      ]
+    },
+    "integration": {
+      "enum": [
+        "BLOCKED"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case",
+          "expected",
+          "status",
+          "issues"
+        ],
+        "properties": {
+          "case": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            }
+          },
+          "expected": {
+            "type": "object",
+            "required": [
+              "responses",
+              "identity"
+            ],
+            "properties": {
+              "responses": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "body"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "body": {
+                      "type": "object"
+                    }
+                  }
+                }
+              },
+              "identity": {
+                "$ref": "#/$defs/identity"
+              }
+            }
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED"
+            ]
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "code"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "type": "object",
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "PASS"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "type": "object",
+              "required": [
+                "issues",
+                "observed"
+              ],
+              "properties": {
+                "issues": {
+                  "maxItems": 0
+                },
+                "observed": {
+                  "type": "object",
+                  "required": [
+                    "responses",
+                    "observation"
+                  ],
+                  "properties": {
+                    "responses": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "body"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "body": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "observation": {
+                      "type": "object",
+                      "required": [
+                        "complete",
+                        "errors",
+                        "boundaries",
+                        "observed",
+                        "unobserved",
+                        "scope",
+                        "independent",
+                        "coverage",
+                        "required_coverage_met",
+                        "supported_boundaries",
+                        "unsupported_boundaries",
+                        "unsupported_seen",
+                        "read_errors",
+                        "boundary_count",
+                        "ledger_sha256",
+                        "ledger",
+                        "identity",
+                        "observation_sha256"
+                      ],
+                      "properties": {
+                        "complete": {
+                          "const": true
+                        },
+                        "errors": {
+                          "const": []
+                        },
+                        "boundaries": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "seq",
+                              "route",
+                              "boundary",
+                              "db"
+                            ],
+                            "properties": {
+                              "seq": {
+                                "type": "integer",
+                                "minimum": 1
+                              },
+                              "route": {
+                                "enum": [
+                                  "EXPLICIT",
+                                  "SQL",
+                                  "CONTEXT_MANAGER"
+                                ]
+                              },
+                              "boundary": {
+                                "enum": [
+                                  "COMMIT",
+                                  "ROLLBACK"
+                                ]
+                              },
+                              "db": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        },
+                        "observed": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "unobserved": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "scope": {
+                          "const": "INSTRUMENTED_SQLITE"
+                        },
+                        "independent": {
+                          "const": true
+                        },
+                        "coverage": {
+                          "const": "COMPLETE_WITHIN_SCOPE"
+                        },
+                        "required_coverage_met": {
+                          "const": true
+                        },
+                        "supported_boundaries": {
+                          "const": [
+                            "EXPLICIT_COMMIT",
+                            "EXPLICIT_ROLLBACK",
+                            "SQL_COMMIT",
+                            "SQL_ROLLBACK",
+                            "CONTEXT_MANAGER_COMMIT",
+                            "CONTEXT_MANAGER_ROLLBACK"
+                          ]
+                        },
+                        "unsupported_boundaries": {
+                          "const": [
+                            "EXECUTESCRIPT",
+                            "SAVEPOINT",
+                            "AUTOCOMMIT_WRITE",
+                            "CUSTOM_CURSOR",
+                            "IMPLICIT_CLOSE",
+                            "EXTERNAL_WRITER",
+                            "UNINSTRUMENTED_CONNECTION"
+                          ]
+                        },
+                        "unsupported_seen": {
+                          "const": []
+                        },
+                        "read_errors": {
+                          "const": []
+                        },
+                        "boundary_count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "ledger_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        },
+                        "ledger": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "seq",
+                              "route",
+                              "boundary",
+                              "snapshot_sha256"
+                            ],
+                            "properties": {
+                              "seq": {
+                                "type": "integer",
+                                "minimum": 1
+                              },
+                              "route": {
+                                "enum": [
+                                  "EXPLICIT",
+                                  "SQL",
+                                  "CONTEXT_MANAGER"
+                                ]
+                              },
+                              "boundary": {
+                                "enum": [
+                                  "COMMIT",
+                                  "ROLLBACK"
+                                ]
+                              },
+                              "snapshot_sha256": {
+                                "type": "string",
+                                "pattern": "^[0-9a-f]{64}$"
+                              }
+                            }
+                          }
+                        },
+                        "identity": {
+                          "$ref": "#/$defs/identity"
+                        },
+                        "observation_sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^RUN-[a-f0-9]{32}$"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "PASS_IMPLEMENTATION"
+            ]
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "required": [
+          "implementation",
+          "model_report",
+          "cases"
+        ],
+        "properties": {
+          "implementation": {
+            "enum": [
+              "PASS_IMPLEMENTATION"
+            ]
+          },
+          "model_report": {
+            "type": "object",
+            "required": [
+              "status",
+              "model",
+              "errors"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "PASS_MODEL_ONLY"
+                ]
+              },
+              "model": {
+                "type": "object",
+                "required": [
+                  "complete"
+                ],
+                "properties": {
+                  "complete": {
+                    "enum": [
+                      true
+                    ]
+                  }
+                }
+              },
+              "errors": {
+                "maxItems": 0
+              }
+            }
+          },
+          "cases": {
+            "minItems": 7,
+            "maxItems": 7,
+            "items": {
+              "type": "object",
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "PASS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "case_id",
+        "subject_sha256",
+        "spec_sha256",
+        "binding_sha256",
+        "request_sha256",
+        "schedule",
+        "baseline_sha256",
+        "candidate_sha256",
+        "history_sha256",
+        "api_sha256",
+        "initial_sha256",
+        "compiled_sha256"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^RUN-[a-f0-9]{32}$"
+        },
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "spec_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "binding_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "schedule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "candidate_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "history_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "api_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "initial_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "compiled_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

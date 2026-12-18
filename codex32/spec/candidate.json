@@ -1,0 +1,32 @@
+{
+  "variant": "recheck",
+  "policy": {
+    "id": "BR-001",
+    "requires": "REQ-014",
+    "rules": [
+      {
+        "id": "R1",
+        "when": {
+          "actor": "customer"
+        },
+        "allow": false
+      },
+      {
+        "id": "R2",
+        "when": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "allow": true
+      },
+      {
+        "id": "R3",
+        "when": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "allow": false
+      }
+    ]
+  }
+}

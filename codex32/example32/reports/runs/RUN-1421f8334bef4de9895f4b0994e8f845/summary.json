@@ -1,0 +1,29 @@
+{
+  "backend": "engine31.graph",
+  "checks_digest": "3d08ad928cf276cb5ab98c19ee2fbb18508812afa8bf615785b33d215ce43679",
+  "evidence": {
+    "bool_reply": "76e0cdcae02499c7d8dfdf7b87315c92d1252f066d4669a8b6bb9235f4dce2df",
+    "correct": "6a81e5807398dfbc714d78878bd0c3843f94e8238e68b1c896a4450ef358352a",
+    "double_apply": "bf50cfae27648c48f17293c18982b06df80c794b8f47b9387cacbfc46e59a16b",
+    "extra_notice": "cc8d91916a815b52df89c3812027d478255ceefe89c7ed51656132d743668474",
+    "internal_restore": "9d936da4f1916722333184476687384d3e05df9b5fb436e9c7f71cb6b3bef7f9",
+    "missing_write": "76eb20f722f92c07d8a936ee710bf41b52aa98542bb1feb10c1a820c933f05d3",
+    "publish_restore": "74b390fa77073e5eaac6755dbac0a75e93bd277f77c6be35e70a3758cd5e2011",
+    "rollback": "62615c30599c6507c3a50c8cfecee77b07a496d12f1642fd3f0d15e7054a1471",
+    "stale": "19689c14fe3e1980a48eabf6403736902c80238b1c6038ea995436ac18b19306",
+    "wrong_reply": "5d8084faafd414ffef298b49f306e8b610c23efc1728e28064be0cc19775802b"
+  },
+  "expectations_met": true,
+  "finished_at": "2026-12-13T13:29:58.369047+00:00",
+  "implementation": "EXECUTED",
+  "integration": "BLOCKED",
+  "matched_patterns": 22,
+  "metric_comparisons": 352,
+  "mix_detected": true,
+  "original_v3": false,
+  "rc2_checks": true,
+  "run_id": "RUN-1421f8334bef4de9895f4b0994e8f845",
+  "scenarios": 70,
+  "started_at": "2026-12-13T13:29:56.292353+00:00",
+  "status": "PASS"
+}

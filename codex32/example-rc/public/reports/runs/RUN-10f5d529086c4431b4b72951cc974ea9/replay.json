@@ -1,0 +1,144 @@
+[
+  {
+    "case": "customer-pending-single",
+    "issues": [
+      {
+        "code": "API_SCHEMA",
+        "index": 0,
+        "path": "$.updated",
+        "reason": "False is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 0
+      }
+    ],
+    "legacy_equal": true
+  },
+  {
+    "case": "customer-shipped-single",
+    "issues": [
+      {
+        "code": "API_SCHEMA",
+        "index": 0,
+        "path": "$.updated",
+        "reason": "False is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 0
+      }
+    ],
+    "legacy_equal": true
+  },
+  {
+    "case": "admin-pending-single",
+    "issues": [
+      {
+        "code": "API_SCHEMA",
+        "index": 0,
+        "path": "$.updated",
+        "reason": "True is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 0
+      }
+    ],
+    "legacy_equal": true
+  },
+  {
+    "case": "admin-pending-ship_between",
+    "issues": [
+      {
+        "code": "API_SCHEMA",
+        "index": 0,
+        "path": "$.updated",
+        "reason": "True is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 0
+      },
+      {
+        "code": "API_SCHEMA",
+        "index": 1,
+        "path": "$.updated",
+        "reason": "False is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 1
+      }
+    ],
+    "legacy_equal": true
+  },
+  {
+    "case": "admin-pending-ship_after",
+    "issues": [
+      {
+        "code": "API_SCHEMA",
+        "index": 0,
+        "path": "$.updated",
+        "reason": "True is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 0
+      },
+      {
+        "code": "API_SCHEMA",
+        "index": 1,
+        "path": "$.updated",
+        "reason": "True is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 1
+      }
+    ],
+    "legacy_equal": true
+  },
+  {
+    "case": "admin-pending-replay",
+    "issues": [
+      {
+        "code": "API_SCHEMA",
+        "index": 0,
+        "path": "$.updated",
+        "reason": "True is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 0
+      },
+      {
+        "code": "API_SCHEMA",
+        "index": 1,
+        "path": "$.updated",
+        "reason": "False is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 1
+      }
+    ],
+    "legacy_equal": true
+  },
+  {
+    "case": "admin-shipped-single",
+    "issues": [
+      {
+        "code": "API_SCHEMA",
+        "index": 0,
+        "path": "$.updated",
+        "reason": "False is not of type 'integer'"
+      },
+      {
+        "code": "RESPONSE_MISMATCH",
+        "index": 0
+      }
+    ],
+    "legacy_equal": true
+  }
+]

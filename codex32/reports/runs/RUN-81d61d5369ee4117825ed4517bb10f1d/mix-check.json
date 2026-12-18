@@ -1,0 +1,22 @@
+{
+  "detected": true,
+  "issues": [
+    {
+      "code": "CASE_MISMATCH",
+      "field": "case_id"
+    },
+    {
+      "code": "SCHEDULE_MISMATCH",
+      "field": "schedule"
+    },
+    {
+      "code": "OBSERVATION_INCOMPLETE",
+      "reasons": [
+        "EVIDENCE_BINDING"
+      ]
+    }
+  ],
+  "run_id": "RUN-81d61d5369ee4117825ed4517bb10f1d",
+  "source": "admin-pending-replay",
+  "target": "admin-pending-single"
+}

@@ -1,0 +1,1 @@
+[{"id":"SHIP_LOCK","trigger":{"shipment":"shipped"},"freeze":["address"]}]

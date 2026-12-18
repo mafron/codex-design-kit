@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "code": "SEPARATE_UID_LAB_REQUIRED",
+  "release": "BLOCKED",
+  "integration": "BLOCKED",
+  "fallback": false
+}

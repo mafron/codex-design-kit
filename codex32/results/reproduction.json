@@ -1,0 +1,286 @@
+{
+  "baseline": {
+    "status": "BLOCKED",
+    "scope": "ALL",
+    "integration": "BLOCKED",
+    "chain_integrity": "VALID",
+    "freshness": "UNKNOWN",
+    "freshness_basis": "ARCHIVED_RECEIPT_ONLY",
+    "checkpoint": {
+      "provided": false,
+      "verified": false
+    },
+    "rollback_protection": {
+      "public_store": false,
+      "witness_store": false
+    },
+    "history_files": "COMPLETE",
+    "history_replay": "MATCH",
+    "latest_run": "PASS",
+    "latest_signed_status": "PASS",
+    "unexpected_runs": [],
+    "replay_eligible": 2,
+    "matched_runs": 2,
+    "model_reexecuted": false,
+    "release": "BLOCKED",
+    "trust_basis": "BUNDLE_ONLY",
+    "version": "3.2-RC",
+    "sequence": 2,
+    "runs": [
+      {
+        "run_id": "RUN-b12278cfab0d446f926b7ad2a820b90b",
+        "sequence": 1,
+        "signed_status": "PASS",
+        "revoked": false,
+        "files": "COMPLETE",
+        "replay": "MATCH",
+        "cases": 70,
+        "verified_files": 17,
+        "missing": [],
+        "changed": [],
+        "unexpected": [],
+        "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9"
+      },
+      {
+        "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+        "sequence": 2,
+        "signed_status": "PASS",
+        "revoked": false,
+        "files": "COMPLETE",
+        "replay": "MATCH",
+        "cases": 70,
+        "verified_files": 17,
+        "missing": [],
+        "changed": [],
+        "unexpected": [],
+        "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9"
+      }
+    ],
+    "run_count": 2,
+    "missing_runs": [],
+    "affected_runs": [],
+    "revocations": 0,
+    "verified_files": 34,
+    "cases": 140,
+    "latest_revoked": false,
+    "latest_replay": "MATCH",
+    "code": "LIVE_WITNESS_REQUIRED"
+  },
+  "latest_missing": {
+    "status": "BLOCKED",
+    "scope": "ALL",
+    "integration": "BLOCKED",
+    "chain_integrity": "VALID",
+    "freshness": "UNKNOWN",
+    "freshness_basis": "ARCHIVED_RECEIPT_ONLY",
+    "checkpoint": {
+      "provided": false,
+      "verified": false
+    },
+    "rollback_protection": {
+      "public_store": false,
+      "witness_store": false
+    },
+    "history_files": "INCOMPLETE",
+    "history_replay": "PARTIAL",
+    "latest_run": "BLOCKED",
+    "latest_signed_status": "PASS",
+    "unexpected_runs": [],
+    "replay_eligible": 2,
+    "matched_runs": 1,
+    "model_reexecuted": false,
+    "release": "BLOCKED",
+    "trust_basis": "BUNDLE_ONLY",
+    "version": "3.2-RC",
+    "sequence": 2,
+    "runs": [
+      {
+        "run_id": "RUN-b12278cfab0d446f926b7ad2a820b90b",
+        "sequence": 1,
+        "signed_status": "PASS",
+        "revoked": false,
+        "files": "COMPLETE",
+        "replay": "MATCH",
+        "cases": 70,
+        "verified_files": 17,
+        "missing": [],
+        "changed": [],
+        "unexpected": [],
+        "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9"
+      },
+      {
+        "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+        "sequence": 2,
+        "signed_status": "PASS",
+        "revoked": false,
+        "files": "INCOMPLETE",
+        "replay": "NOT_RUN",
+        "cases": 0,
+        "verified_files": 16,
+        "missing": [
+          "correct.json"
+        ],
+        "changed": [],
+        "unexpected": [],
+        "code": "FILE_HASH_MISMATCH"
+      }
+    ],
+    "run_count": 2,
+    "missing_runs": [
+      "RUN-10f5d529086c4431b4b72951cc974ea9"
+    ],
+    "affected_runs": [
+      "RUN-10f5d529086c4431b4b72951cc974ea9"
+    ],
+    "revocations": 0,
+    "verified_files": 33,
+    "cases": 70,
+    "latest_revoked": false,
+    "latest_replay": "NOT_RUN",
+    "code": "FILE_HASH_MISMATCH"
+  },
+  "unregistered": {
+    "status": "BLOCKED",
+    "scope": "ALL",
+    "integration": "BLOCKED",
+    "chain_integrity": "VALID",
+    "freshness": "UNKNOWN",
+    "freshness_basis": "ARCHIVED_RECEIPT_ONLY",
+    "checkpoint": {
+      "provided": false,
+      "verified": false
+    },
+    "rollback_protection": {
+      "public_store": false,
+      "witness_store": false
+    },
+    "history_files": "CORRUPT",
+    "history_replay": "MATCH",
+    "latest_run": "PASS",
+    "latest_signed_status": "PASS",
+    "unexpected_runs": [
+      "unknown"
+    ],
+    "replay_eligible": 2,
+    "matched_runs": 2,
+    "model_reexecuted": false,
+    "release": "BLOCKED",
+    "trust_basis": "BUNDLE_ONLY",
+    "version": "3.2-RC",
+    "sequence": 2,
+    "runs": [
+      {
+        "run_id": "RUN-b12278cfab0d446f926b7ad2a820b90b",
+        "sequence": 1,
+        "signed_status": "PASS",
+        "revoked": false,
+        "files": "COMPLETE",
+        "replay": "MATCH",
+        "cases": 70,
+        "verified_files": 17,
+        "missing": [],
+        "changed": [],
+        "unexpected": [],
+        "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9"
+      },
+      {
+        "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+        "sequence": 2,
+        "signed_status": "PASS",
+        "revoked": false,
+        "files": "COMPLETE",
+        "replay": "MATCH",
+        "cases": 70,
+        "verified_files": 17,
+        "missing": [],
+        "changed": [],
+        "unexpected": [],
+        "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9"
+      }
+    ],
+    "run_count": 2,
+    "missing_runs": [],
+    "affected_runs": [],
+    "revocations": 0,
+    "verified_files": 34,
+    "cases": 140,
+    "latest_revoked": false,
+    "latest_replay": "MATCH",
+    "code": "UNREGISTERED_RUN"
+  },
+  "both": {
+    "status": "BLOCKED",
+    "scope": "ALL",
+    "integration": "BLOCKED",
+    "chain_integrity": "VALID",
+    "freshness": "UNKNOWN",
+    "freshness_basis": "ARCHIVED_RECEIPT_ONLY",
+    "checkpoint": {
+      "provided": false,
+      "verified": false
+    },
+    "rollback_protection": {
+      "public_store": false,
+      "witness_store": false
+    },
+    "history_files": "CORRUPT",
+    "history_replay": "PARTIAL",
+    "latest_run": "BLOCKED",
+    "latest_signed_status": "PASS",
+    "unexpected_runs": [
+      "unknown"
+    ],
+    "replay_eligible": 2,
+    "matched_runs": 1,
+    "model_reexecuted": false,
+    "release": "BLOCKED",
+    "trust_basis": "BUNDLE_ONLY",
+    "version": "3.2-RC",
+    "sequence": 2,
+    "runs": [
+      {
+        "run_id": "RUN-b12278cfab0d446f926b7ad2a820b90b",
+        "sequence": 1,
+        "signed_status": "PASS",
+        "revoked": false,
+        "files": "COMPLETE",
+        "replay": "MATCH",
+        "cases": 70,
+        "verified_files": 17,
+        "missing": [],
+        "changed": [],
+        "unexpected": [],
+        "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9"
+      },
+      {
+        "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+        "sequence": 2,
+        "signed_status": "PASS",
+        "revoked": false,
+        "files": "INCOMPLETE",
+        "replay": "NOT_RUN",
+        "cases": 0,
+        "verified_files": 16,
+        "missing": [
+          "correct.json"
+        ],
+        "changed": [],
+        "unexpected": [],
+        "code": "FILE_HASH_MISMATCH"
+      }
+    ],
+    "run_count": 2,
+    "missing_runs": [
+      "RUN-10f5d529086c4431b4b72951cc974ea9"
+    ],
+    "affected_runs": [
+      "RUN-10f5d529086c4431b4b72951cc974ea9"
+    ],
+    "revocations": 0,
+    "verified_files": 33,
+    "cases": 70,
+    "latest_revoked": false,
+    "latest_replay": "NOT_RUN",
+    "code": "UNREGISTERED_RUN"
+  }
+}

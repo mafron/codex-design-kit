@@ -1,0 +1,189 @@
+version: '3.0'
+change_id: CHG-042
+requirement: REQ-014
+rule_set: BR-001
+baseline_sha256: 405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517
+inputs:
+  actor:
+  - customer
+  - admin
+  shipment:
+  - pending
+  - shipped
+variants:
+- recheck
+- stale
+changes:
+- input:
+    actor: admin
+    shipment: pending
+  from: false
+  to: true
+examples:
+- id: T1
+  input:
+    actor: admin
+    shipment: pending
+  expected: true
+- id: T2
+  input:
+    actor: admin
+    shipment: shipped
+  expected: false
+- id: T3
+  input:
+    actor: customer
+    shipment: pending
+  expected: false
+model:
+  variables:
+    phase:
+    - idle
+    - granted
+    - denied
+    - done
+    - settled
+    address:
+    - old
+    - new
+    frozen:
+    - old
+    - new
+  initial:
+    actor: '*'
+    shipment: '*'
+    phase: idle
+    address: old
+    frozen: old
+  transitions:
+  - id: ship
+    when:
+      shipment: pending
+    set:
+      shipment: shipped
+      frozen: $address
+  - id: check_granted
+    when:
+      phase: idle
+    set:
+      phase: granted
+    decision: true
+  - id: check_denied
+    when:
+      phase: idle
+    set:
+      phase: denied
+    decision: false
+  - id: unchecked_write
+    when:
+      phase: granted
+    set:
+      phase: settled
+      address: new
+    variant: stale
+    event: commit_address
+  - id: write
+    when:
+      phase: granted
+    set:
+      phase: settled
+      address: new
+    decision: true
+    variant: recheck
+    event: commit_address
+  - id: reject
+    when:
+      phase: granted
+    set:
+      phase: settled
+    decision: false
+    variant: recheck
+    event: commit_address
+  - id: finish
+    when:
+      phase: settled
+    set:
+      phase: done
+  invariants:
+  - id: INV-006
+    when:
+      actor: customer
+    assert:
+      address: old
+  - id: FREEZE
+    when:
+      shipment: shipped
+    assert:
+      address: $frozen
+  goals:
+  - id: GOAL-01
+    state:
+      actor: admin
+      address: new
+      shipment: shipped
+  - id: GOAL-02
+    state:
+      actor: admin
+      phase: done
+      shipment: shipped
+      address: old
+verification:
+  fairness: none
+  initial_context: preserve
+  terminal_semantics: first_terminal
+  limits:
+    max_states: 50000
+    max_transitions: 200000
+    max_operations: 2000000
+progress:
+  detect_deadlock: true
+  detect_cycles: true
+  require_completion: true
+  all_paths: true
+coverage:
+  require_all_initial_inputs: true
+  require_all_terminal_states: true
+  require_postconditions: true
+  reject_conflicting_expectations: true
+terminal_states:
+- id: DENIED
+  when:
+    phase: denied
+- id: DONE
+  when:
+    phase: done
+observations:
+- id: commit
+  event: commit_address
+  occurrence:
+    min: 1
+    max: 1
+  when:
+    final.phase: done
+  capture:
+  - before
+  - after
+  rules:
+  - id: NO-WRITE
+    when:
+      commit.before.shipment: shipped
+    assert:
+      commit.after.address: $commit.before.address
+  - id: WRITE
+    when:
+      commit.before.shipment: pending
+    assert:
+      commit.after.address: new
+postconditions:
+- id: REFUSED
+  when:
+    final.phase: denied
+  assert:
+    final.address: $initial.address
+    final.expected_decision: false
+- id: SETTLED
+  when:
+    final.phase: done
+  assert:
+    final.address: $commit.after.address
+    initial.expected_decision: true

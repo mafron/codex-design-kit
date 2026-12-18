@@ -1,0 +1,12 @@
+{
+  "paths":{"address":"/orders/1/address","ship":"/orders/1/ship"},
+  "views":{
+    "orders":{"table":"orders","columns":["id","shipment","address","revision"],"order":["id"]},
+    "changes":{"table":"observations","columns":["pre_ship","pre_addr","pre_rev","post_ship","post_addr","post_rev"],"order":["seq"]},
+    "notices":{"table":"notices","columns":["key"],"order":["rowid"]},
+    "receipts":{"table":"receipts","columns":["key","result"],"order":["key"]}
+  },
+  "response_schema":"api.schema.json",
+  "events":{"ship":"ship","write":"commit_address","reject":"commit_address"},
+  "lock":{"view":"orders","state_index":1,"active":"shipped","value_index":2}
+}

@@ -1,0 +1,37 @@
+# RC4 compatibility candidate. Preserve the original trust checks and signed fields.
+_rc3_audit = audit_history
+
+def audit_history(bundle,*args,**kwargs):
+    from pathlib import Path
+    result=_rc3_audit(bundle,*args,**kwargs)
+    rows=result.get('runs') or []
+    result.setdefault('latest_signed_status','UNKNOWN')
+    result.setdefault('unexpected_runs',[])
+    result.setdefault('replay_eligible',0)
+    result.setdefault('matched_runs',0)
+    if not rows or result.get('chain_integrity')!='VALID':
+        return result
+    try:
+        result['latest_signed_status']=rows[-1]['signed_status']
+        eligible=[r for r in rows if r['signed_status']=='PASS']
+        result['replay_eligible']=len(eligible)
+        result['matched_runs']=sum(r.get('replay')=='MATCH' for r in eligible)
+        folder=Path(bundle)/'public/reports/runs'
+        if folder.is_symlink() or not folder.is_dir():
+            raise ValueError('RUN_DIRECTORY_MISSING')
+        actual={p.name for p in folder.iterdir()}
+        expected={r['run_id'] for r in rows}
+        extra=sorted(actual-expected)
+        result['unexpected_runs']=extra
+        if extra:
+            original=result.get('code')
+            result.update(status='BLOCKED',history_files='CORRUPT',code='UNREGISTERED_RUN')
+            if original and original!='RUN_SET_MISMATCH':
+                result['prior_code']=original
+        elif expected-actual and result.get('history_files')=='COMPLETE':
+            result.update(status='BLOCKED',history_files='INCOMPLETE',code='RUN_DIRECTORY_MISSING')
+        elif result.get('code')=='RUN_SET_MISMATCH' and result.get('history_files')=='COMPLETE':
+            result.update(status='BLOCKED',history_files='UNSTABLE',code='FILES_CHANGED_DURING_AUDIT')
+    except (OSError,ValueError,KeyError,TypeError):
+        result.update(status='BLOCKED',history_files='UNKNOWN',code='INVENTORY_UNAVAILABLE')
+    return result

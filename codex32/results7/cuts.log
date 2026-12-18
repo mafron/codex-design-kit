@@ -1,0 +1,42 @@
+test_issue_AFTER_AUTHORIZE (__main__.Interrupted.test_issue_AFTER_AUTHORIZE) ... ok
+test_issue_AFTER_BEGIN (__main__.Interrupted.test_issue_AFTER_BEGIN) ... ok
+test_issue_AFTER_FINISH (__main__.Interrupted.test_issue_AFTER_FINISH) ... ok
+test_issue_AFTER_ISSUE (__main__.Interrupted.test_issue_AFTER_ISSUE) ... ok
+test_issue_AFTER_PUBLIC (__main__.Interrupted.test_issue_AFTER_PUBLIC) ... ok
+test_issue_PARTIAL_PUBLIC (__main__.Interrupted.test_issue_PARTIAL_PUBLIC) ... ok
+test_issue_PREFLIGHT_OK (__main__.Interrupted.test_issue_PREFLIGHT_OK) ... ok
+test_issue_REGISTERED (__main__.Interrupted.test_issue_REGISTERED) ... ok
+test_issue_RESERVED (__main__.Interrupted.test_issue_RESERVED) ... ok
+test_issue_SIGNED (__main__.Interrupted.test_issue_SIGNED) ... ok
+test_issue_VERIFIED (__main__.Interrupted.test_issue_VERIFIED) ... ok
+test_revoke_AFTER_AUTHORIZE (__main__.Interrupted.test_revoke_AFTER_AUTHORIZE) ... ok
+test_revoke_AFTER_BEGIN (__main__.Interrupted.test_revoke_AFTER_BEGIN) ... ok
+test_revoke_AFTER_FINISH (__main__.Interrupted.test_revoke_AFTER_FINISH) ... ok
+test_revoke_AFTER_ISSUE (__main__.Interrupted.test_revoke_AFTER_ISSUE) ... ok
+test_revoke_AFTER_PUBLIC (__main__.Interrupted.test_revoke_AFTER_PUBLIC) ... ok
+test_revoke_PREFLIGHT_OK (__main__.Interrupted.test_revoke_PREFLIGHT_OK) ... ok
+test_revoke_REGISTERED (__main__.Interrupted.test_revoke_REGISTERED) ... ok
+test_revoke_RESERVED (__main__.Interrupted.test_revoke_RESERVED) ... ok
+test_revoke_SIGNED (__main__.Interrupted.test_revoke_SIGNED) ... ok
+test_revoke_VERIFIED (__main__.Interrupted.test_revoke_VERIFIED) ... ok
+test_twice_AFTER_AUTHORIZE_AFTER_ABANDON (__main__.Interrupted.test_twice_AFTER_AUTHORIZE_AFTER_ABANDON) ... ok
+test_twice_AFTER_AUTHORIZE_AFTER_CANCEL (__main__.Interrupted.test_twice_AFTER_AUTHORIZE_AFTER_CANCEL) ... ok
+test_twice_AFTER_AUTHORIZE_AFTER_LOCAL (__main__.Interrupted.test_twice_AFTER_AUTHORIZE_AFTER_LOCAL) ... ok
+test_twice_AFTER_AUTHORIZE_AFTER_SUMMARY (__main__.Interrupted.test_twice_AFTER_AUTHORIZE_AFTER_SUMMARY) ... ok
+test_twice_AFTER_BEGIN_AFTER_ABANDON (__main__.Interrupted.test_twice_AFTER_BEGIN_AFTER_ABANDON) ... ok
+test_twice_AFTER_BEGIN_AFTER_CANCEL (__main__.Interrupted.test_twice_AFTER_BEGIN_AFTER_CANCEL) ... ok
+test_twice_AFTER_BEGIN_AFTER_LOCAL (__main__.Interrupted.test_twice_AFTER_BEGIN_AFTER_LOCAL) ... ok
+test_twice_AFTER_BEGIN_AFTER_SUMMARY (__main__.Interrupted.test_twice_AFTER_BEGIN_AFTER_SUMMARY) ... ok
+test_twice_AFTER_FINISH (__main__.Interrupted.test_twice_AFTER_FINISH) ... ok
+test_twice_PARTIAL_PUBLIC (__main__.Interrupted.test_twice_PARTIAL_PUBLIC) ... ok
+test_twice_RESERVED_AFTER_ABANDON (__main__.Interrupted.test_twice_RESERVED_AFTER_ABANDON) ... ok
+test_twice_RESERVED_AFTER_CANCEL (__main__.Interrupted.test_twice_RESERVED_AFTER_CANCEL) ... ok
+test_twice_RESERVED_AFTER_LOCAL (__main__.Interrupted.test_twice_RESERVED_AFTER_LOCAL) ... ok
+test_twice_RESERVED_AFTER_SUMMARY (__main__.Interrupted.test_twice_RESERVED_AFTER_SUMMARY) ... ok
+test_twice_SIGNED (__main__.Interrupted.test_twice_SIGNED) ... ok
+test_twice_VERIFIED (__main__.Interrupted.test_twice_VERIFIED) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 15.487s
+
+OK

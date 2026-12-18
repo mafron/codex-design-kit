@@ -1,0 +1,33 @@
+{
+  "fixture_expectations_met": true,
+  "format": "order-lab-1",
+  "inputs": {
+    "lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lab/adapters.py": "56b5cbaa9f644a8f894c74106d4665cd67f8b5ef71187c602e1815bee34ddd09",
+    "lab/conformance.py": "0b8206e0c3a3e4038d68f2a20c20f36f828fb98be5bf338e1e424e30dd1747b0",
+    "lab/model.py": "e6aacaff08e9e1c96b857c455b752775a7aa5fd68d018fd0f4873116bf213edf",
+    "lab/mutations.py": "f9ec3f40503f1eda1f51fae9b28c1a7886d182314d053605d33d2f79e3b5f0e0",
+    "lab/service.py": "9a45f02582ba26d62491c9ed65d56d33825aa0ce4b387371b8932c210411b616",
+    "run.py": "9dd0a5a26983080b4e0a6f69747aa2dd03c569d27b61d53ec0db866f2a7de193",
+    "spec/baseline.json": "59c1c0b35d3eab771654ef28b0fd1c8530e904d8e2f8804eef694fbd1a45c808",
+    "spec/candidate.json": "aba2765215dbafd2b5d4aee98a704ef0592740a92cefbc8d1c895e095d237351",
+    "spec/orders-campaign.yaml": "fc7e77ae913e04f43288968ef53a2e0773a22d886e6061824acc926b4c97e37b",
+    "spec/orders-freeze.yaml": "b256174c7644be37faf7c22cf9e93a56d6f9f8b4962274945393b623c5456154",
+    "spec/orders-original.yaml": "7ffbc1797e4e1f6663b735fdf69eccc6cc414c6b0d79d206ecc20b053b2149cf"
+  },
+  "integration": "BLOCKED",
+  "mutation": "PASS",
+  "original_v3": "NOT_RUN",
+  "outputs": {
+    "correct.json": "35209c2bd38e25dc712254907ea45bc42cc9d96ab4889a659d04d57aebe8635f",
+    "double_apply.json": "d6767906099a75d2aac6d16ec8dfba1c73ae6cb1b0c4d1880aaaaaf8ea04a2f4",
+    "extra_notice.json": "126a6ecba9a95fc5b1adcec30a2a5abc5bdf86d90c58ad9249ef752af385e427",
+    "missing_write.json": "56abd3e0b290bc2cc9936900dfa6cdb5f6cb84f92cca1be90765e95de5599249",
+    "mutations.json": "ca2fd16030c9b987303054af381d5a45d953539dc1fb209f2d84f414c39cccb4",
+    "publish_restore.json": "85a1885a02599ef3f7890b81f76f8fc332285463b6d12e89c52895351fe4e59c",
+    "review.html": "c0f4608119b0e560caa68030025c04ea1772585928753748748a99384c042c10",
+    "six.json": "317b16671db5ac7b830dd0b7e672d5b74c2e58d3ecd2a9fc8ca768b8f7e9e77b",
+    "stale.json": "3cb7ce22e3e055250dcde8ce990fe8316bc72f5ec308ae48d0d6a61cf79135ef",
+    "wrong_reply.json": "87cff99f4217f9d38c3f62bafa64a24f80e7cfdbb3cee4c8109b471cb6c2df76"
+  }
+}

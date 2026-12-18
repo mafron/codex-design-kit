@@ -1,0 +1,1314 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "case": {
+        "id": "customer-pending-single",
+        "request": {
+          "actor": "customer",
+          "key": "r1"
+        },
+        "schedule": "single",
+        "shipment": "pending"
+      },
+      "diff": [],
+      "expected": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "customer",
+            "address": "old",
+            "frozen": "old",
+            "phase": "denied",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "customer",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_denied",
+          "id": "check_denied"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "case": {
+        "id": "customer-shipped-single",
+        "request": {
+          "actor": "customer",
+          "key": "r1"
+        },
+        "schedule": "single",
+        "shipment": "shipped"
+      },
+      "diff": [],
+      "expected": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "customer",
+            "address": "old",
+            "frozen": "old",
+            "phase": "denied",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "customer",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "shipped"
+          },
+          "event": "check_denied",
+          "id": "check_denied"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "case": {
+        "id": "admin-pending-single",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "single",
+        "shipment": "pending"
+      },
+      "diff": [],
+      "expected": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_granted",
+          "id": "check_granted"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "event": "commit_address",
+          "id": "write"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "done",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "event": "finish",
+          "id": "finish"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "rejected"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "shipped",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "rejected",
+              "updated": 0
+            },
+            "status": 409
+          }
+        ]
+      },
+      "case": {
+        "id": "admin-pending-ship_between",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "ship_between",
+        "shipment": "pending"
+      },
+      "diff": [],
+      "expected": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "rejected"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "shipped",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "rejected",
+              "updated": 0
+            },
+            "status": 409
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_granted",
+          "id": "check_granted"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "event": "ship",
+          "id": "ship"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "shipped"
+          },
+          "event": "commit_address",
+          "id": "reject"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "done",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "shipped"
+          },
+          "event": "finish",
+          "id": "finish"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ],
+            [
+              "pending",
+              "new",
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "shipped",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "case": {
+        "id": "admin-pending-ship_after",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "ship_after",
+        "shipment": "pending"
+      },
+      "diff": [],
+      "expected": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ],
+            [
+              "pending",
+              "new",
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "shipped",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_granted",
+          "id": "check_granted"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "event": "commit_address",
+          "id": "write"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "new",
+            "phase": "settled",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "event": "ship",
+          "id": "ship"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "new",
+            "phase": "done",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "new",
+            "phase": "settled",
+            "shipment": "shipped"
+          },
+          "event": "finish",
+          "id": "finish"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "replayed",
+              "updated": 0
+            },
+            "status": 200
+          }
+        ]
+      },
+      "case": {
+        "id": "admin-pending-replay",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "replay",
+        "shipment": "pending"
+      },
+      "diff": [],
+      "expected": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "replayed",
+              "updated": 0
+            },
+            "status": 200
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_granted",
+          "id": "check_granted"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "event": "commit_address",
+          "id": "write"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "done",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "event": "finish",
+          "id": "finish"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "case": {
+        "id": "admin-shipped-single",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "single",
+        "shipment": "shipped"
+      },
+      "diff": [],
+      "expected": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "denied",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "shipped"
+          },
+          "event": "check_denied",
+          "id": "check_denied"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "hashes": {
+    "baseline": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+    "candidate": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+    "spec": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c"
+  },
+  "implementation": "PASS_IMPLEMENTATION",
+  "integration": "BLOCKED",
+  "mode": "correct",
+  "model": "PASS_MODEL_ONLY",
+  "scope": "LOCAL_ORDER_HTTP_SQLITE_ONLY",
+  "status": "PASS_IMPLEMENTATION"
+}

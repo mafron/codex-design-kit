@@ -1,0 +1,56 @@
+{
+  "variant": "guarded",
+  "policy": {
+    "id": "BR-107",
+    "requires": "REQ-107",
+    "rules": [
+      {
+        "id": "R1",
+        "when": {
+          "repair": "yes"
+        },
+        "allow": true
+      },
+      {
+        "id": "R2",
+        "when": {
+          "repair": "no",
+          "evidence": "ok"
+        },
+        "allow": true
+      },
+      {
+        "id": "R3",
+        "when": {
+          "repair": "no",
+          "evidence": "missing"
+        },
+        "allow": true
+      },
+      {
+        "id": "R4",
+        "when": {
+          "repair": "no",
+          "evidence": "receipt"
+        },
+        "allow": false
+      },
+      {
+        "id": "R5",
+        "when": {
+          "repair": "no",
+          "evidence": "summary"
+        },
+        "allow": false
+      },
+      {
+        "id": "R6",
+        "when": {
+          "repair": "no",
+          "evidence": "index"
+        },
+        "allow": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,677 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>配送先変更の検証 | 3.1 Preview</title>
+<style>
+body{background:#f3f6fa;color:#162d47;margin:0;font:15px/1.75 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:32px 4%}header{border-top:5px solid #00776d;padding-top:20px}
+h1{font-size:clamp(23px,4vw,35px);margin:5px 0 12px}h2{font-size:21px;margin:32px 0 10px}
+small,b{color:#007165;font-weight:700}td,th{text-align:left;padding:10px;border-bottom:1px solid #e1e8ef}
+th{background:#173553;color:white;font-size:14px}section{overflow-x:auto}table{width:100%;background:white;border-collapse:collapse}
+aside{display:flex;gap:12px;flex-wrap:wrap}aside div{flex:1;min-width:135px;background:#163957;color:white;padding:15px;border-radius:9px}
+strong{font-size:24px;display:block}em{color:#a53519;font-weight:700;font-style:normal}
+article{background:white;border-left:4px solid #008577;padding:12px 16px}code{font:13px monospace}
+summary{cursor:pointer}details{padding:8px 10px;background:white;border-bottom:1px solid #ecf0f5}
+pre{white-space:pre-wrap;word-break:break-all;font:13px/1.6 monospace}
+</style><main><header><small>CODEX DESIGN KIT　/　3.1 PREVIEW　　REQ-014</small>
+<h1>出荷後の変更を、どの時点で検出できるか</h1>
+<p>配送先変更に限定した独立実験。会話から復元した仕様と専用の参照検証器を使用。旧配布版の再実行、実サービスの検証、統合承認は対象外です。</p></header><aside><div>異常モデルの検出<strong>9 / 9</strong></div>
+<div>正常実装の合格<strong>7 / 7</strong></div><div>異常実装の検出<strong>6 / 6</strong></div></aside>
+<h2>01　仕様の検出力</h2>
+<p>通常の確定操作だけを検査すると、その外で起きた変更を見逃します。下表の数値はすべての経路が正しく完了する入力数です。各列の判定条件は試験中に固定しました。</p>
+<section><table><tr><th>モデル</th><th>元の条件</th><th>FREEZE 追加</th><th>独立した履歴検査も追加</th></tr><tr><td>正常</td><td><b>合格　4/4</b></td><td><b>合格　4/4</b></td><td><b>合格　4/4</b></td></tr><tr><td>14　公開後に復元</td><td><b>合格　4/4</b></td><td><em>違反　3/4</em></td><td><em>違反　3/4</em></td></tr><tr><td>16　確定直前の更新</td><td><b>合格　4/4</b></td><td><em>違反　3/4</em></td><td><em>違反　3/4</em></td></tr><tr><td>17　住所と凍結値を同時更新</td><td>対象外</td><td><b>合格　4/4</b></td><td><em>違反　3/4</em></td></tr></table></section>
+<p>第17ケースでは、検証器が出荷直前に記録した住所を使います。候補が凍結値を変更しても、検証器の観測値は変わりません。</p>
+<h2>02　HTTP と SQLite の実測</h2>
+<p>4入力の基本操作に、許可と更新の間の出荷、更新後の出荷、同一要求の再送を加えた7シナリオを各実装で実行しました。</p>
+<section><table><tr><th>同梱サンプル</th><th>判定</th><th>不一致の件数</th><th>相違した観測項目</th></tr><tr><td>正常実装</td><td><code>PASS_IMPLEMENTATION</code></td>
+<td>0 / 7</td><td><code>なし</code></td></tr><tr><td>古い許可で更新</td><td><code>FAIL</code></td>
+<td>1 / 7</td><td><code>after.changes, after.notices, after.orders, after.receipts, responses</code></td></tr><tr><td>応答だけ誤る</td><td><code>FAIL</code></td>
+<td>3 / 7</td><td><code>responses</code></td></tr><tr><td>更新なしで成功応答</td><td><code>FAIL</code></td>
+<td>4 / 7</td><td><code>after.changes, after.notices, after.orders, after.receipts, mid.changes, mid.orders, responses</code></td></tr><tr><td>通知を余分に登録</td><td><code>FAIL</code></td>
+<td>3 / 7</td><td><code>after.notices, mid.notices</code></td></tr><tr><td>公開後に復元</td><td><code>FAIL</code></td>
+<td>1 / 7</td><td><code>after.changes, concurrent_read.address</code></td></tr><tr><td>再送で二重更新</td><td><code>FAIL</code></td>
+<td>1 / 7</td><td><code>after.changes, after.notices, after.orders, responses</code></td></tr></table></section><h2>03　別接続から確認した途中の住所</h2><article><div>出荷直後　<code>shipped / old</code></div><div>別接続で読み取り　<code>shipped / new</code></div><div>応答後　<code>shipped / old</code></div></article><p>応答と最終行だけでは途中の変更が分かりません。DB の更新履歴と、別接続による確定済みの値の読み取りで確認しました。</p><h2>04　異常モデルごとの反例</h2><details><summary>M14　不正公開後に復元　KILLED</summary><pre>{
+  &quot;SHIPMENT_HISTORY_VIOLATION&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;publish&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;published&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  },
+  &quot;FREEZE&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;publish&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;published&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  }
+}</pre></details><details><summary>M16　確定直前に住所変更　KILLED</summary><pre>{
+  &quot;SHIPMENT_HISTORY_VIOLATION&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;outside_commit&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;altered&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  },
+  &quot;FREEZE&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;outside_commit&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;altered&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  }
+}</pre></details><details><summary>M17　住所と凍結値を同時に変更　KILLED</summary><pre>{
+  &quot;SHIPMENT_HISTORY_VIOLATION&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;outside_commit&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;altered&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;new&quot;
+        }
+      }
+    ]
+  }
+}</pre></details><details><summary>M18　拒否遷移を削除　KILLED</summary><pre>{
+  &quot;DEADLOCK&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  },
+  &quot;UNREACHABLE_GOAL:GOAL-02&quot;: {}
+}</pre></details><details><summary>M19　確定イベントを省略　KILLED</summary><pre>{
+  &quot;REQUIRED_EVENT_MISSING&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;write&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;new&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;finish&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;done&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;new&quot;
+        }
+      }
+    ]
+  }
+}</pre></details><details><summary>M20　出荷後の確定で書き込み　KILLED</summary><pre>{
+  &quot;NO-WRITE&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;reject&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  },
+  &quot;SHIPMENT_HISTORY_VIOLATION&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;reject&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  },
+  &quot;FREEZE&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;reject&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  },
+  &quot;UNREACHABLE_GOAL:GOAL-02&quot;: {}
+}</pre></details><details><summary>M21　確定イベントを重複　KILLED</summary><pre>{
+  &quot;EVENT_COUNT_EXCEEDED&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;reject&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;repeat&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;twice&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;finish_twice&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;done&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  }
+}</pre></details><details><summary>M22　待機ループを追加　KILLED</summary><pre>{
+  &quot;NONTERMINATING_CYCLE&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;wait&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  }
+}</pre></details><details><summary>M23　書き込みの許可条件を反転　KILLED</summary><pre>{
+  &quot;NO-WRITE&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;write&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  },
+  &quot;SHIPMENT_HISTORY_VIOLATION&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;write&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  },
+  &quot;FREEZE&quot;: {
+    &quot;initial&quot;: {
+      &quot;actor&quot;: &quot;admin&quot;,
+      &quot;shipment&quot;: &quot;pending&quot;,
+      &quot;phase&quot;: &quot;idle&quot;,
+      &quot;address&quot;: &quot;old&quot;,
+      &quot;frozen&quot;: &quot;old&quot;
+    },
+    &quot;steps&quot;: [
+      {
+        &quot;transition&quot;: &quot;check_granted&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;pending&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;ship&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;granted&quot;,
+          &quot;address&quot;: &quot;old&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      },
+      {
+        &quot;transition&quot;: &quot;write&quot;,
+        &quot;state&quot;: {
+          &quot;actor&quot;: &quot;admin&quot;,
+          &quot;shipment&quot;: &quot;shipped&quot;,
+          &quot;phase&quot;: &quot;settled&quot;,
+          &quot;address&quot;: &quot;new&quot;,
+          &quot;frozen&quot;: &quot;old&quot;
+        }
+      }
+    ]
+  }
+}</pre></details><details><summary>EQ　遷移を逆順に並べ替えた対照　SURVIVED</summary><pre>{}</pre></details><p>EQ は意味を変えない対照です。選定した異常例の件数は一般の不具合検出率を表しません。統合判定は BLOCKED です。</p></main></html>

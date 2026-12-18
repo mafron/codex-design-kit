@@ -1,0 +1,9 @@
+{
+  "scope": "WORKER_ONLY_SYNTHETIC_TARGETS",
+  "status": "BLOCKED",
+  "fallback": false,
+  "release": "BLOCKED",
+  "integration": "BLOCKED",
+  "signed": false,
+  "code": "ISOLATION_UNAVAILABLE"
+}

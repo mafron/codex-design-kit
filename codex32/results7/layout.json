@@ -1,0 +1,19 @@
+{
+  "scope": "UNSIGNED_PACKAGING_TEST",
+  "worker_isolation": "NOT_RUN",
+  "signed": false,
+  "model_patterns": 22,
+  "replay": {
+    "run_id": "RUN-d800d6a153734a4d8ecc7654c7a7a8c2",
+    "status": "PASS",
+    "files": 17,
+    "hashes_verified": true,
+    "implementation": "EXECUTED",
+    "integration": "BLOCKED",
+    "replay": "MATCH",
+    "cases": 70,
+    "semantic_cases_sha256": "742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9"
+  },
+  "release": "BLOCKED",
+  "integration": "BLOCKED"
+}

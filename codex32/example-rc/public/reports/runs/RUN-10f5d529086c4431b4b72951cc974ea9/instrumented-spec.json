@@ -1,0 +1,341 @@
+{
+  "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+  "change_id": "CHG-042",
+  "changes": [
+    {
+      "from": false,
+      "input": {
+        "actor": "admin",
+        "shipment": "pending"
+      },
+      "to": true
+    }
+  ],
+  "coverage": {
+    "reject_conflicting_expectations": true,
+    "require_all_initial_inputs": true,
+    "require_all_terminal_states": true,
+    "require_postconditions": true
+  },
+  "examples": [
+    {
+      "expected": true,
+      "id": "T1",
+      "input": {
+        "actor": "admin",
+        "shipment": "pending"
+      }
+    },
+    {
+      "expected": false,
+      "id": "T2",
+      "input": {
+        "actor": "admin",
+        "shipment": "shipped"
+      }
+    },
+    {
+      "expected": false,
+      "id": "T3",
+      "input": {
+        "actor": "customer",
+        "shipment": "pending"
+      }
+    }
+  ],
+  "inputs": {
+    "actor": [
+      "customer",
+      "admin"
+    ],
+    "shipment": [
+      "pending",
+      "shipped"
+    ]
+  },
+  "model": {
+    "goals": [
+      {
+        "id": "GOAL-01",
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "shipment": "shipped"
+        }
+      },
+      {
+        "id": "GOAL-02",
+        "state": {
+          "actor": "admin",
+          "address": "old",
+          "phase": "done",
+          "shipment": "shipped"
+        }
+      }
+    ],
+    "initial": {
+      "actor": "*",
+      "address": "old",
+      "frozen": "old",
+      "phase": "idle",
+      "shipment": "*",
+      "v31hist_0_0": "old",
+      "v31hist_0_1": "pending"
+    },
+    "invariants": [
+      {
+        "assert": {
+          "address": "old"
+        },
+        "id": "INV-006",
+        "when": {
+          "actor": "customer"
+        }
+      },
+      {
+        "assert": {
+          "address": "$frozen"
+        },
+        "id": "FREEZE",
+        "when": {
+          "shipment": "shipped"
+        }
+      },
+      {
+        "assert": {
+          "address": "$v31hist_0_0"
+        },
+        "id": "v31hist_0_freeze",
+        "when": {
+          "shipment": "shipped"
+        }
+      },
+      {
+        "assert": {
+          "shipment": "shipped"
+        },
+        "id": "v31hist_0_sticky",
+        "when": {
+          "v31hist_0_1": "shipped"
+        }
+      }
+    ],
+    "transitions": [
+      {
+        "id": "ship",
+        "set": {
+          "frozen": "$address",
+          "shipment": "shipped",
+          "v31hist_0_0": "$address",
+          "v31hist_0_1": "$shipment"
+        },
+        "when": {
+          "shipment": "pending"
+        }
+      },
+      {
+        "decision": true,
+        "id": "check_granted",
+        "set": {
+          "phase": "granted",
+          "v31hist_0_0": "$address",
+          "v31hist_0_1": "$shipment"
+        },
+        "when": {
+          "phase": "idle"
+        }
+      },
+      {
+        "decision": false,
+        "id": "check_denied",
+        "set": {
+          "phase": "denied",
+          "v31hist_0_0": "$address",
+          "v31hist_0_1": "$shipment"
+        },
+        "when": {
+          "phase": "idle"
+        }
+      },
+      {
+        "event": "commit_address",
+        "id": "unchecked_write",
+        "set": {
+          "address": "new",
+          "phase": "settled",
+          "v31hist_0_0": "$address",
+          "v31hist_0_1": "$shipment"
+        },
+        "variant": "stale",
+        "when": {
+          "phase": "granted"
+        }
+      },
+      {
+        "decision": true,
+        "event": "commit_address",
+        "id": "write",
+        "set": {
+          "address": "new",
+          "phase": "settled",
+          "v31hist_0_0": "$address",
+          "v31hist_0_1": "$shipment"
+        },
+        "variant": "recheck",
+        "when": {
+          "phase": "granted"
+        }
+      },
+      {
+        "decision": false,
+        "event": "commit_address",
+        "id": "reject",
+        "set": {
+          "phase": "settled",
+          "v31hist_0_0": "$address",
+          "v31hist_0_1": "$shipment"
+        },
+        "variant": "recheck",
+        "when": {
+          "phase": "granted"
+        }
+      },
+      {
+        "id": "finish",
+        "set": {
+          "phase": "done",
+          "v31hist_0_0": "$address",
+          "v31hist_0_1": "$shipment"
+        },
+        "when": {
+          "phase": "settled"
+        }
+      }
+    ],
+    "variables": {
+      "address": [
+        "old",
+        "new"
+      ],
+      "frozen": [
+        "old",
+        "new"
+      ],
+      "phase": [
+        "idle",
+        "granted",
+        "denied",
+        "done",
+        "settled",
+        "published",
+        "granted_restored",
+        "altered",
+        "twice"
+      ],
+      "v31hist_0_0": [
+        "old",
+        "new"
+      ],
+      "v31hist_0_1": [
+        "pending",
+        "shipped"
+      ]
+    }
+  },
+  "observations": [
+    {
+      "capture": [
+        "before",
+        "after"
+      ],
+      "event": "commit_address",
+      "id": "commit",
+      "occurrence": {
+        "max": 1,
+        "min": 1
+      },
+      "rules": [
+        {
+          "assert": {
+            "commit.after.address": "$commit.before.address"
+          },
+          "id": "NO-WRITE",
+          "when": {
+            "commit.before.shipment": "shipped"
+          }
+        },
+        {
+          "assert": {
+            "commit.after.address": "new"
+          },
+          "id": "WRITE",
+          "when": {
+            "commit.before.shipment": "pending"
+          }
+        }
+      ],
+      "when": {
+        "final.phase": "done"
+      }
+    }
+  ],
+  "postconditions": [
+    {
+      "assert": {
+        "final.address": "$initial.address",
+        "final.expected_decision": false
+      },
+      "id": "REFUSED",
+      "when": {
+        "final.phase": "denied"
+      }
+    },
+    {
+      "assert": {
+        "final.address": "$commit.after.address",
+        "initial.expected_decision": true
+      },
+      "id": "SETTLED",
+      "when": {
+        "final.phase": "done"
+      }
+    }
+  ],
+  "progress": {
+    "all_paths": true,
+    "detect_cycles": true,
+    "detect_deadlock": true,
+    "require_completion": true
+  },
+  "requirement": "REQ-014",
+  "rule_set": "BR-001",
+  "terminal_states": [
+    {
+      "id": "DENIED",
+      "when": {
+        "phase": "denied"
+      }
+    },
+    {
+      "id": "DONE",
+      "when": {
+        "phase": "done"
+      }
+    }
+  ],
+  "variants": [
+    "recheck",
+    "stale"
+  ],
+  "verification": {
+    "fairness": "none",
+    "initial_context": "preserve",
+    "limits": {
+      "max_operations": 2000000,
+      "max_states": 50000,
+      "max_transitions": 200000
+    },
+    "terminal_semantics": "first_terminal"
+  },
+  "version": "3.0"
+}

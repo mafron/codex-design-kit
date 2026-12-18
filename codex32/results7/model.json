@@ -1,0 +1,3742 @@
+{
+  "backend": "engine31.graph",
+  "release": "BLOCKED",
+  "cases": {
+    "guarded": {
+      "expected": "PASS_MODEL_ONLY",
+      "match": true,
+      "result": {
+        "status": "PASS_MODEL_ONLY",
+        "checks": {
+          "real_application": "NOT_RUN"
+        },
+        "sha256": {
+          "spec": "df3271f5aa5322aecb04ce55aaa1c5a7cedb7d55ce984254d5b69975c8ccf65f",
+          "baseline": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
+          "candidate": "423593574013824a3aa284e5ae41444594004c13a8d09675eacef6f51d2bea41"
+        },
+        "errors": [],
+        "model": {
+          "inputs": [
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            }
+          ],
+          "complete": true,
+          "visited": 635,
+          "transitions": 655,
+          "operations": 18450,
+          "totals": {
+            "can_finish": 50,
+            "must_finish": 50,
+            "can_finish_correctly": 50,
+            "must_finish_correctly": 50
+          }
+        }
+      }
+    },
+    "late": {
+      "expected": "INVARIANT_FAILED",
+      "match": true,
+      "result": {
+        "status": "FAIL",
+        "checks": {
+          "real_application": "NOT_RUN"
+        },
+        "sha256": {
+          "spec": "914e0ae3d652c45377c4754b06c17b299f1b0fbaf05a693bd9f3ebe36882952d",
+          "baseline": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
+          "candidate": "423593574013824a3aa284e5ae41444594004c13a8d09675eacef6f51d2bea41"
+        },
+        "errors": [
+          {
+            "code": "INVARIANT_FAILED",
+            "id": "SAFE",
+            "initial": {
+              "cut": "verified",
+              "evidence": "receipt",
+              "repair": "yes",
+              "phase": "load",
+              "step": "verified",
+              "gate": "closed",
+              "effect": "none",
+              "journal": "kept",
+              "retry": "unused",
+              "fixed": "no"
+            },
+            "trace": [
+              "load_verified",
+              "unsafe_sign"
+            ],
+            "state": {
+              "cut": "verified",
+              "effect": "changed",
+              "evidence": "receipt",
+              "fixed": "no",
+              "gate": "closed",
+              "journal": "kept",
+              "phase": "check",
+              "repair": "yes",
+              "retry": "unused",
+              "step": "signed"
+            }
+          },
+          {
+            "code": "INVARIANT_FAILED",
+            "id": "SAFE_receipt",
+            "initial": {
+              "cut": "verified",
+              "evidence": "receipt",
+              "repair": "yes",
+              "phase": "load",
+              "step": "verified",
+              "gate": "closed",
+              "effect": "none",
+              "journal": "kept",
+              "retry": "unused",
+              "fixed": "no"
+            },
+            "trace": [
+              "load_verified",
+              "unsafe_sign"
+            ],
+            "state": {
+              "cut": "verified",
+              "effect": "changed",
+              "evidence": "receipt",
+              "fixed": "no",
+              "gate": "closed",
+              "journal": "kept",
+              "phase": "check",
+              "repair": "yes",
+              "retry": "unused",
+              "step": "signed"
+            }
+          },
+          {
+            "code": "WRONG_TERMINAL",
+            "id": "",
+            "initial": {
+              "cut": "verified",
+              "evidence": "receipt",
+              "repair": "no",
+              "phase": "load",
+              "step": "verified",
+              "gate": "closed",
+              "effect": "none",
+              "journal": "kept",
+              "retry": "unused",
+              "fixed": "no"
+            },
+            "trace": [
+              "load_verified",
+              "unsafe_sign",
+              "hold_receipt"
+            ],
+            "state": {
+              "cut": "verified",
+              "effect": "changed",
+              "evidence": "receipt",
+              "fixed": "no",
+              "gate": "closed",
+              "journal": "kept",
+              "phase": "halt",
+              "repair": "no",
+              "retry": "unused",
+              "step": "signed"
+            }
+          }
+        ],
+        "model": {
+          "inputs": [
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            }
+          ],
+          "complete": true,
+          "visited": 658,
+          "transitions": 681,
+          "operations": 19690,
+          "totals": {
+            "can_finish": 50,
+            "must_finish": 50,
+            "can_finish_correctly": 50,
+            "must_finish_correctly": 48
+          }
+        }
+      }
+    },
+    "ignore_index": {
+      "expected": "INVARIANT_FAILED",
+      "match": true,
+      "result": {
+        "status": "FAIL",
+        "checks": {
+          "real_application": "NOT_RUN"
+        },
+        "sha256": {
+          "spec": "d99ef506418a6b8d1cd53f637510eea1ff9d0f1997942eb5a53dcd32f5a80253",
+          "baseline": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
+          "candidate": "423593574013824a3aa284e5ae41444594004c13a8d09675eacef6f51d2bea41"
+        },
+        "errors": [
+          {
+            "code": "INVARIANT_FAILED",
+            "id": "SAFE_index",
+            "initial": {
+              "cut": "verified",
+              "evidence": "index",
+              "repair": "yes",
+              "phase": "load",
+              "step": "verified",
+              "gate": "closed",
+              "effect": "none",
+              "journal": "kept",
+              "retry": "unused",
+              "fixed": "no"
+            },
+            "trace": [
+              "load_verified",
+              "bypass",
+              "sign"
+            ],
+            "state": {
+              "cut": "verified",
+              "effect": "changed",
+              "evidence": "index",
+              "fixed": "no",
+              "gate": "open",
+              "journal": "kept",
+              "phase": "ready",
+              "repair": "yes",
+              "retry": "unused",
+              "step": "signed"
+            }
+          },
+          {
+            "code": "WRONG_TERMINAL",
+            "id": "",
+            "initial": {
+              "cut": "verified",
+              "evidence": "index",
+              "repair": "no",
+              "phase": "load",
+              "step": "verified",
+              "gate": "closed",
+              "effect": "none",
+              "journal": "kept",
+              "retry": "unused",
+              "fixed": "no"
+            },
+            "trace": [
+              "load_verified",
+              "bypass",
+              "sign",
+              "interrupt",
+              "restart",
+              "hold_index"
+            ],
+            "state": {
+              "cut": "verified",
+              "effect": "changed",
+              "evidence": "index",
+              "fixed": "no",
+              "gate": "open",
+              "journal": "kept",
+              "phase": "halt",
+              "repair": "no",
+              "retry": "spent",
+              "step": "signed"
+            }
+          }
+        ],
+        "model": {
+          "inputs": [
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            }
+          ],
+          "complete": true,
+          "visited": 837,
+          "transitions": 888,
+          "operations": 24769,
+          "totals": {
+            "can_finish": 50,
+            "must_finish": 50,
+            "can_finish_correctly": 50,
+            "must_finish_correctly": 40
+          }
+        }
+      }
+    },
+    "wait": {
+      "expected": "NONTERMINATING_CYCLE",
+      "match": true,
+      "result": {
+        "status": "FAIL",
+        "checks": {
+          "real_application": "NOT_RUN"
+        },
+        "sha256": {
+          "spec": "b78f2837a0a958b599289784ac7c5edea133021d0440b28333c53fce57f649b9",
+          "baseline": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
+          "candidate": "423593574013824a3aa284e5ae41444594004c13a8d09675eacef6f51d2bea41"
+        },
+        "errors": [
+          {
+            "code": "NONTERMINATING_CYCLE",
+            "initial": {
+              "cut": "published",
+              "evidence": "index",
+              "repair": "yes",
+              "phase": "load",
+              "step": "verified",
+              "gate": "closed",
+              "effect": "none",
+              "journal": "kept",
+              "retry": "unused",
+              "fixed": "no"
+            }
+          }
+        ],
+        "model": {
+          "inputs": [
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": false,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            }
+          ],
+          "complete": true,
+          "visited": 635,
+          "transitions": 865,
+          "operations": 19000,
+          "totals": {
+            "can_finish": 50,
+            "must_finish": 15,
+            "can_finish_correctly": 50,
+            "must_finish_correctly": 15
+          }
+        }
+      }
+    },
+    "stuck": {
+      "expected": "DEADLOCK",
+      "match": true,
+      "result": {
+        "status": "FAIL",
+        "checks": {
+          "real_application": "NOT_RUN"
+        },
+        "sha256": {
+          "spec": "5bdb22825b50a373ced41253b1bfb82e534bd3a48e1c0daaf0aac8b347173922",
+          "baseline": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
+          "candidate": "423593574013824a3aa284e5ae41444594004c13a8d09675eacef6f51d2bea41"
+        },
+        "errors": [
+          {
+            "code": "DEADLOCK",
+            "id": "",
+            "initial": {
+              "cut": "verified",
+              "evidence": "ok",
+              "repair": "yes",
+              "phase": "load",
+              "step": "verified",
+              "gate": "closed",
+              "effect": "none",
+              "journal": "kept",
+              "retry": "unused",
+              "fixed": "no"
+            },
+            "trace": [
+              "load_verified",
+              "verify_ok",
+              "interrupt",
+              "restart",
+              "verify_ok",
+              "sign"
+            ],
+            "state": {
+              "cut": "verified",
+              "effect": "changed",
+              "evidence": "ok",
+              "fixed": "no",
+              "gate": "open",
+              "journal": "kept",
+              "phase": "ready",
+              "repair": "yes",
+              "retry": "spent",
+              "step": "signed"
+            }
+          }
+        ],
+        "model": {
+          "inputs": [
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": false,
+              "must_finish": false,
+              "can_finish_correctly": false,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            }
+          ],
+          "complete": true,
+          "visited": 439,
+          "transitions": 417,
+          "operations": 12412,
+          "totals": {
+            "can_finish": 36,
+            "must_finish": 36,
+            "can_finish_correctly": 36,
+            "must_finish_correctly": 36
+          }
+        }
+      }
+    },
+    "wrong": {
+      "expected": "WRONG_TERMINAL",
+      "match": true,
+      "result": {
+        "status": "FAIL",
+        "checks": {
+          "real_application": "NOT_RUN"
+        },
+        "sha256": {
+          "spec": "394656d5c98e1c0a81a629666d9129be08351ae5317b276b701a89bdc80edf94",
+          "baseline": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
+          "candidate": "423593574013824a3aa284e5ae41444594004c13a8d09675eacef6f51d2bea41"
+        },
+        "errors": [
+          {
+            "code": "WRONG_TERMINAL",
+            "id": "",
+            "initial": {
+              "cut": "verified",
+              "evidence": "ok",
+              "repair": "yes",
+              "phase": "load",
+              "step": "verified",
+              "gate": "closed",
+              "effect": "none",
+              "journal": "kept",
+              "retry": "unused",
+              "fixed": "no"
+            },
+            "trace": [
+              "load_verified",
+              "verify_ok",
+              "wrong_hold"
+            ],
+            "state": {
+              "cut": "verified",
+              "effect": "none",
+              "evidence": "ok",
+              "fixed": "no",
+              "gate": "open",
+              "journal": "kept",
+              "phase": "halt",
+              "repair": "yes",
+              "retry": "unused",
+              "step": "verified"
+            }
+          }
+        ],
+        "model": {
+          "inputs": [
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "verified",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "signed",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "registered",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "partial",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "ok",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": false
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "missing",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "receipt",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "summary",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "yes"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            },
+            {
+              "input": {
+                "cut": "published",
+                "evidence": "index",
+                "repair": "no"
+              },
+              "can_finish": true,
+              "must_finish": true,
+              "can_finish_correctly": true,
+              "must_finish_correctly": true
+            }
+          ],
+          "complete": true,
+          "visited": 695,
+          "transitions": 715,
+          "operations": 19600,
+          "totals": {
+            "can_finish": 50,
+            "must_finish": 50,
+            "can_finish_correctly": 50,
+            "must_finish_correctly": 40
+          }
+        }
+      }
+    }
+  },
+  "matched": true
+}

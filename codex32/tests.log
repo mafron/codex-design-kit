@@ -1,0 +1,41 @@
+Original v3.0 suite NOT_RUN. Bundled graph backend.
+...........................................................................................
+----------------------------------------------------------------------
+Ran 91 tests in 8.592s
+
+OK
+test_blocked_after_success (__main__.Evidence.test_blocked_after_success) ... ok
+test_both_old (__main__.Evidence.test_both_old) ... ok
+test_broken_chain_with_valid_signatures (__main__.Evidence.test_broken_chain_with_valid_signatures) ... ok
+test_cannot_overwrite_anchor (__main__.Evidence.test_cannot_overwrite_anchor) ... ok
+test_changed_head_while_reading (__main__.Evidence.test_changed_head_while_reading) ... ok
+test_current_inputs (__main__.Evidence.test_current_inputs) ... ok
+test_domains_disjoint (__main__.Evidence.test_domains_disjoint) ... ok
+test_double_revoke (__main__.Evidence.test_double_revoke) ... ok
+test_duplicate_json_field (__main__.Evidence.test_duplicate_json_field) ... ok
+test_exact_v31_reproduction (__main__.Evidence.test_exact_v31_reproduction) ... ok
+test_file_corruption (__main__.Evidence.test_file_corruption) ... ok
+test_head_digest (__main__.Evidence.test_head_digest) ... ok
+test_issuance_interruption (__main__.Evidence.test_issuance_interruption) ... ok
+test_latest_only (__main__.Evidence.test_latest_only) ... ok
+test_missing_anchor (__main__.Evidence.test_missing_anchor) ... ok
+test_missing_report (__main__.Evidence.test_missing_report) ... ok
+test_no_reissue_after_repoint (__main__.Evidence.test_no_reissue_after_repoint) ... ok
+test_no_revocation_fallback (__main__.Evidence.test_no_revocation_fallback) ... ok
+test_no_success (__main__.Evidence.test_no_success) ... ok
+test_other_chain (__main__.Evidence.test_other_chain) ... ok
+test_public_replay (__main__.Evidence.test_public_replay) ... ok
+test_revoke_older (__main__.Evidence.test_revoke_older) ... ok
+test_rollback_revocation (__main__.Evidence.test_rollback_revocation) ... ok
+test_root_copy (__main__.Evidence.test_root_copy) ... ok
+test_signature (__main__.Evidence.test_signature) ... ok
+test_signed_field (__main__.Evidence.test_signed_field) ... ok
+test_signed_tail_removed (__main__.Evidence.test_signed_tail_removed) ... ok
+test_swapped_records (__main__.Evidence.test_swapped_records) ... ok
+test_unregistered_run (__main__.Evidence.test_unregistered_run) ... ok
+test_wrong_private_key (__main__.Evidence.test_wrong_private_key) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 6.994s
+
+OK

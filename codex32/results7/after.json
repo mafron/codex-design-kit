@@ -1,0 +1,310 @@
+[
+  {
+    "phase": "VERIFIED",
+    "condition": "receipt",
+    "before": {
+      "signatures": 0,
+      "events": 0,
+      "published": 0,
+      "pending": true,
+      "journal": true,
+      "journal_sha256": "d96e4cde2d5c6063433ca00005fa39141d95adf62eb1b9a3e269068390ca3be1",
+      "head": 0,
+      "index_sha256": "d0d0112d252406fed57cb9a371753107b1be9168d381975ccead9211ec9e6591",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "bca4cdaa765862d800d332681df7e3d093c24851053162123076eb388489cc8d"
+    },
+    "outcome": "LOCAL_RECEIPT_CONFLICT",
+    "reported": {
+      "preconditions_verified": false,
+      "new_signature_created": false,
+      "new_event_registered": false,
+      "new_publication_created": false,
+      "journal_preserved": true,
+      "retryable_after_repair": true
+    },
+    "after": {
+      "signatures": 0,
+      "events": 0,
+      "published": 0,
+      "pending": true,
+      "journal": true,
+      "journal_sha256": "d96e4cde2d5c6063433ca00005fa39141d95adf62eb1b9a3e269068390ca3be1",
+      "head": 0,
+      "index_sha256": "d0d0112d252406fed57cb9a371753107b1be9168d381975ccead9211ec9e6591",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "bca4cdaa765862d800d332681df7e3d093c24851053162123076eb388489cc8d"
+    },
+    "changed": false,
+    "after_repair": "COMPLETED",
+    "converged": true
+  },
+  {
+    "phase": "VERIFIED",
+    "condition": "summary",
+    "before": {
+      "signatures": 0,
+      "events": 0,
+      "published": 0,
+      "pending": true,
+      "journal": true,
+      "journal_sha256": "7583e46d61946f52e3669f791e3f7259d792ba6761f8f87a7b17e460e3c443b5",
+      "head": 0,
+      "index_sha256": "473d136074ae7a85bb88ec24215dfff238e36cf588f4edcc66a1b1015e86a46c",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "a36d3e87a0a482ef0aabf0c0bde224ef6b67a158bdd760ec17322b893c64594c"
+    },
+    "outcome": "RECOVERY_SUMMARY_CONFLICT",
+    "reported": {
+      "preconditions_verified": false,
+      "new_signature_created": false,
+      "new_event_registered": false,
+      "new_publication_created": false,
+      "journal_preserved": true,
+      "retryable_after_repair": true
+    },
+    "after": {
+      "signatures": 0,
+      "events": 0,
+      "published": 0,
+      "pending": true,
+      "journal": true,
+      "journal_sha256": "7583e46d61946f52e3669f791e3f7259d792ba6761f8f87a7b17e460e3c443b5",
+      "head": 0,
+      "index_sha256": "473d136074ae7a85bb88ec24215dfff238e36cf588f4edcc66a1b1015e86a46c",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "a36d3e87a0a482ef0aabf0c0bde224ef6b67a158bdd760ec17322b893c64594c"
+    },
+    "changed": false,
+    "after_repair": "COMPLETED",
+    "converged": true
+  },
+  {
+    "phase": "SIGNED",
+    "condition": "receipt",
+    "before": {
+      "signatures": 1,
+      "events": 0,
+      "published": 0,
+      "pending": true,
+      "journal": true,
+      "journal_sha256": "234da667a9aed1264809ba675cf1ea3603e0be4f9398d0c61953a5d317f2f105",
+      "head": 0,
+      "index_sha256": "d197cc47a9c5c73cd0f2f44fa3fea70bc117f6be81eda0202d59624f2c1ab5e8",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "7df5d660af71d119600e696aa8da2b4955d7dcb7713ca21fe500b54dd5c9702f"
+    },
+    "outcome": "LOCAL_RECEIPT_CONFLICT",
+    "reported": {
+      "preconditions_verified": false,
+      "new_signature_created": false,
+      "new_event_registered": false,
+      "new_publication_created": false,
+      "journal_preserved": true,
+      "retryable_after_repair": true
+    },
+    "after": {
+      "signatures": 1,
+      "events": 0,
+      "published": 0,
+      "pending": true,
+      "journal": true,
+      "journal_sha256": "234da667a9aed1264809ba675cf1ea3603e0be4f9398d0c61953a5d317f2f105",
+      "head": 0,
+      "index_sha256": "d197cc47a9c5c73cd0f2f44fa3fea70bc117f6be81eda0202d59624f2c1ab5e8",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "7df5d660af71d119600e696aa8da2b4955d7dcb7713ca21fe500b54dd5c9702f"
+    },
+    "changed": false,
+    "after_repair": "COMPLETED",
+    "converged": true
+  },
+  {
+    "phase": "AFTER_FINISH",
+    "condition": "receipt",
+    "before": {
+      "signatures": 1,
+      "events": 1,
+      "published": 0,
+      "pending": false,
+      "journal": true,
+      "journal_sha256": "7c43381e3aed78d90798d3dd5fc9f278f011986af8e39457fc6e355dee0483c6",
+      "head": 0,
+      "index_sha256": "770d6e8187d270268911f6fd6a30ca6fdb0b87917a2f123f692ac4f7694750f5",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "6050c74d6375a6a7877cd8f8f2cc92f1405bd6ef97bdd61c4b1143b9e4bae31d"
+    },
+    "outcome": "LOCAL_RECEIPT_CONFLICT",
+    "reported": {
+      "preconditions_verified": false,
+      "new_signature_created": false,
+      "new_event_registered": false,
+      "new_publication_created": false,
+      "journal_preserved": true,
+      "retryable_after_repair": true
+    },
+    "after": {
+      "signatures": 1,
+      "events": 1,
+      "published": 0,
+      "pending": false,
+      "journal": true,
+      "journal_sha256": "7c43381e3aed78d90798d3dd5fc9f278f011986af8e39457fc6e355dee0483c6",
+      "head": 0,
+      "index_sha256": "770d6e8187d270268911f6fd6a30ca6fdb0b87917a2f123f692ac4f7694750f5",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "6050c74d6375a6a7877cd8f8f2cc92f1405bd6ef97bdd61c4b1143b9e4bae31d"
+    },
+    "changed": false,
+    "after_repair": "COMPLETED",
+    "converged": true
+  },
+  {
+    "phase": "PARTIAL_PUBLIC",
+    "condition": "receipt",
+    "before": {
+      "signatures": 1,
+      "events": 1,
+      "published": 0,
+      "pending": false,
+      "journal": true,
+      "journal_sha256": "2c560a591244ba891341e09e06a096ac1da566e879ef65ab32a3895fc4941087",
+      "head": 0,
+      "index_sha256": "719ce105a4eed92d1fe1ce727cf2406235354c5181764865d2aa64d000f963a1",
+      "files_sha256": "3c1bb74e98615f5092ae5f12a86f6c07602e8897724c2e9eac3ab417133dc541",
+      "transactions_sha256": "d4f300b7415b3b18a9877c0c7bd112c2fab6eec1d6549c01183a797895ece2fc"
+    },
+    "outcome": "LOCAL_RECEIPT_CONFLICT",
+    "reported": {
+      "preconditions_verified": false,
+      "new_signature_created": false,
+      "new_event_registered": false,
+      "new_publication_created": false,
+      "journal_preserved": true,
+      "retryable_after_repair": true
+    },
+    "after": {
+      "signatures": 1,
+      "events": 1,
+      "published": 0,
+      "pending": false,
+      "journal": true,
+      "journal_sha256": "2c560a591244ba891341e09e06a096ac1da566e879ef65ab32a3895fc4941087",
+      "head": 0,
+      "index_sha256": "719ce105a4eed92d1fe1ce727cf2406235354c5181764865d2aa64d000f963a1",
+      "files_sha256": "3c1bb74e98615f5092ae5f12a86f6c07602e8897724c2e9eac3ab417133dc541",
+      "transactions_sha256": "d4f300b7415b3b18a9877c0c7bd112c2fab6eec1d6549c01183a797895ece2fc"
+    },
+    "changed": false,
+    "after_repair": "COMPLETED",
+    "converged": true
+  },
+  {
+    "phase": "AFTER_PUBLIC",
+    "condition": "receipt",
+    "before": {
+      "signatures": 1,
+      "events": 1,
+      "published": 1,
+      "pending": false,
+      "journal": true,
+      "journal_sha256": "2987c15905b7c36f77db40fb8ee01980184bd2e4901f8d8bcde59dcc049d33e8",
+      "head": 1,
+      "index_sha256": "eadfe9a8608e1fc4c5f25ab88bd7e25b3b89ce73937ab0f42616a3242f838f23",
+      "files_sha256": "a772bdaaed97a8cb7f63a2f6b22a98ee35f7895566b2ecf5bc15666fca5a51a7",
+      "transactions_sha256": "4f5487f477f451cf71088ed49d440a1f2d8d2de578eba34bb03108167437bbf8"
+    },
+    "outcome": "LOCAL_RECEIPT_CONFLICT",
+    "reported": {
+      "preconditions_verified": false,
+      "new_signature_created": false,
+      "new_event_registered": false,
+      "new_publication_created": false,
+      "journal_preserved": true,
+      "retryable_after_repair": true
+    },
+    "after": {
+      "signatures": 1,
+      "events": 1,
+      "published": 1,
+      "pending": false,
+      "journal": true,
+      "journal_sha256": "2987c15905b7c36f77db40fb8ee01980184bd2e4901f8d8bcde59dcc049d33e8",
+      "head": 1,
+      "index_sha256": "eadfe9a8608e1fc4c5f25ab88bd7e25b3b89ce73937ab0f42616a3242f838f23",
+      "files_sha256": "a772bdaaed97a8cb7f63a2f6b22a98ee35f7895566b2ecf5bc15666fca5a51a7",
+      "transactions_sha256": "4f5487f477f451cf71088ed49d440a1f2d8d2de578eba34bb03108167437bbf8"
+    },
+    "changed": false,
+    "after_repair": "COMPLETED",
+    "converged": true
+  },
+  {
+    "phase": "VERIFIED",
+    "condition": "clean",
+    "before": {
+      "signatures": 0,
+      "events": 0,
+      "published": 0,
+      "pending": true,
+      "journal": true,
+      "journal_sha256": "73779880e3e62d22fa8514cadfa3c58a6d98a585991b2025b2dae85ffe04e1ef",
+      "head": 0,
+      "index_sha256": "37ad764eff5f54a4996effbf57c2bf969adbb0a2c50e3f958185109c69db35d2",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "b0eab9da93604869d278378858bcac6e5c0ff8c0b212a4f00fadd00d7e191dd4"
+    },
+    "outcome": "COMPLETED",
+    "after": {
+      "signatures": 1,
+      "events": 1,
+      "published": 1,
+      "pending": false,
+      "journal": false,
+      "journal_sha256": null,
+      "head": 1,
+      "index_sha256": "a536388a260f0c885b1ed32133da0c736123c49824c00f915364a26fcb9933e3",
+      "files_sha256": "d120323c4c0dbc9e6ded1a43c6c87f195582fcf30978caf4eb514b5bc5f70377",
+      "transactions_sha256": "4cb3e675d1a44f7891d06076870640d26ead11a44b2eda52968fde9f1ac0f65d"
+    },
+    "changed": true,
+    "converged": true
+  },
+  {
+    "phase": "VERIFIED",
+    "condition": "missing",
+    "before": {
+      "signatures": 0,
+      "events": 0,
+      "published": 0,
+      "pending": true,
+      "journal": true,
+      "journal_sha256": "fab4425a6ee1b129375b2f9f76a0de1d8305ee5d42b954f9bad777aac42e13be",
+      "head": 0,
+      "index_sha256": "4c1a40b17b2db47fdf1d209eb940caa8def4ee32ab068018674e4913382bb8a9",
+      "files_sha256": "b6a8671f3691d94dee681fc2428f1fa465857de80485df2351a90bd15a3493dc",
+      "transactions_sha256": "d1ba5907a83adea5d139e644a519a067b255dc2454a8e816350b3902277f5453"
+    },
+    "outcome": "COMPLETED",
+    "after": {
+      "signatures": 1,
+      "events": 1,
+      "published": 1,
+      "pending": false,
+      "journal": false,
+      "journal_sha256": null,
+      "head": 1,
+      "index_sha256": "0f7c89451b8ae40be10c8d2c128d67b8b1b1659529f78bc62ee03bf47813d68f",
+      "files_sha256": "17e843b136d8ab063ab86f0b83f1bd969408f1e668b6fd1886008950364c933b",
+      "transactions_sha256": "65b90306ca2bd70df401b86bbe18aafcc64ac4612b15ded9e2224b48860eaeab"
+    },
+    "changed": true,
+    "converged": true
+  },
+  {
+    "phase": "COMPLETED",
+    "condition": "index",
+    "audit": "REGISTERED_INDEX_MISMATCH",
+    "recover": "REGISTERED_INDEX_MISMATCH"
+  }
+]

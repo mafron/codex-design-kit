@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["result","updated"],
+  "properties":{
+    "result":{"enum":["updated","rejected","denied","replayed","shipped"]},
+    "updated":{"type":"integer","minimum":0,"maximum":1}
+  }
+}

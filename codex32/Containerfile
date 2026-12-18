@@ -1,0 +1,8 @@
+FROM python:3.12-slim-trixie
+RUN apt-get update && apt-get install -y --no-install-recommends bubblewrap && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/kit
+COPY requirements.txt ./
+RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY . /opt/kit
+RUN sha256sum --quiet -c SHA256SUMS && chmod -R a+rX,go-w /opt/kit
+ENTRYPOINT ["python3","-I","-B","rc4/lab.py"]

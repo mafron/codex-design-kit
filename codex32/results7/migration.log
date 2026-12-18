@@ -1,0 +1,11 @@
+test_archive_mismatch (__main__.Migration.test_archive_mismatch) ... ok
+test_bad_path (__main__.Migration.test_bad_path) ... ok
+test_extra (__main__.Migration.test_extra) ... ok
+test_missing (__main__.Migration.test_missing) ... ok
+test_preserve (__main__.Migration.test_preserve) ... ok
+test_repeated_destination (__main__.Migration.test_repeated_destination) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+OK

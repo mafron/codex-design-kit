@@ -1,0 +1,872 @@
+{
+  "verification": {
+    "fairness": "none",
+    "initial_context": "preserve",
+    "terminal_semantics": "first_terminal",
+    "limits": {
+      "max_states": 50000,
+      "max_transitions": 200000,
+      "max_operations": 2000000
+    }
+  },
+  "progress": {
+    "detect_deadlock": true,
+    "detect_cycles": true,
+    "require_completion": true,
+    "all_paths": true
+  },
+  "coverage": {
+    "require_all_initial_inputs": true,
+    "require_all_terminal_states": true,
+    "require_postconditions": true,
+    "reject_conflicting_expectations": true
+  },
+  "version": "3.0",
+  "change_id": "CHG-107",
+  "requirement": "REQ-107",
+  "rule_set": "BR-107",
+  "inputs": {
+    "cut": [
+      "verified",
+      "signed",
+      "registered",
+      "partial",
+      "published"
+    ],
+    "evidence": [
+      "ok",
+      "missing",
+      "receipt",
+      "summary",
+      "index"
+    ],
+    "repair": [
+      "yes",
+      "no"
+    ]
+  },
+  "variants": [
+    "guarded",
+    "late"
+  ],
+  "baseline_sha256": "58cb9532a56f2b31163e60c9af793f48944a25b9c55681e7738300b023eedb04",
+  "changes": [
+    {
+      "input": {
+        "cut": "verified",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "verified",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "verified",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "verified",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "verified",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "verified",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "verified",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "signed",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "signed",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "signed",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "signed",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "signed",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "signed",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "signed",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "registered",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "registered",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "registered",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "registered",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "registered",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "registered",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "registered",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "partial",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "partial",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "partial",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "partial",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "partial",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "partial",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "partial",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "published",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "published",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "published",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "published",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "published",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "published",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    },
+    {
+      "input": {
+        "cut": "published",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "from": false,
+      "to": true
+    }
+  ],
+  "examples": [
+    {
+      "id": "T1",
+      "input": {
+        "cut": "verified",
+        "evidence": "ok",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T2",
+      "input": {
+        "cut": "verified",
+        "evidence": "ok",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T3",
+      "input": {
+        "cut": "verified",
+        "evidence": "missing",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T4",
+      "input": {
+        "cut": "verified",
+        "evidence": "missing",
+        "repair": "no"
+      },
+      "expected": true
+    },
+    {
+      "id": "T5",
+      "input": {
+        "cut": "verified",
+        "evidence": "receipt",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T6",
+      "input": {
+        "cut": "verified",
+        "evidence": "receipt",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T7",
+      "input": {
+        "cut": "verified",
+        "evidence": "summary",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T8",
+      "input": {
+        "cut": "verified",
+        "evidence": "summary",
+        "repair": "no"
+      },
+      "expected": false
+    },
+    {
+      "id": "T9",
+      "input": {
+        "cut": "verified",
+        "evidence": "index",
+        "repair": "yes"
+      },
+      "expected": true
+    },
+    {
+      "id": "T10",
+      "input": {
+        "cut": "verified",
+        "evidence": "index",
+        "repair": "no"
+      },
+      "expected": false
+    }
+  ],
+  "model": {
+    "variables": {
+      "phase": [
+        "load",
+        "check",
+        "repairing",
+        "ready",
+        "retry",
+        "halt",
+        "done"
+      ],
+      "step": [
+        "verified",
+        "signed",
+        "registered",
+        "partial",
+        "published",
+        "retired"
+      ],
+      "gate": [
+        "closed",
+        "open"
+      ],
+      "effect": [
+        "none",
+        "changed"
+      ],
+      "journal": [
+        "kept",
+        "removed"
+      ],
+      "retry": [
+        "unused",
+        "spent"
+      ],
+      "fixed": [
+        "no",
+        "yes"
+      ]
+    },
+    "initial": {
+      "cut": "*",
+      "evidence": "*",
+      "repair": "*",
+      "phase": "load",
+      "step": "verified",
+      "gate": "closed",
+      "effect": "none",
+      "journal": "kept",
+      "retry": "unused",
+      "fixed": "no"
+    },
+    "transitions": [
+      {
+        "id": "load_verified",
+        "when": {
+          "phase": "load",
+          "cut": "verified"
+        },
+        "set": {
+          "step": "verified",
+          "phase": "check"
+        }
+      },
+      {
+        "id": "load_signed",
+        "when": {
+          "phase": "load",
+          "cut": "signed"
+        },
+        "set": {
+          "step": "signed",
+          "phase": "check"
+        }
+      },
+      {
+        "id": "load_registered",
+        "when": {
+          "phase": "load",
+          "cut": "registered"
+        },
+        "set": {
+          "step": "registered",
+          "phase": "check"
+        }
+      },
+      {
+        "id": "load_partial",
+        "when": {
+          "phase": "load",
+          "cut": "partial"
+        },
+        "set": {
+          "step": "partial",
+          "phase": "check"
+        }
+      },
+      {
+        "id": "load_published",
+        "when": {
+          "phase": "load",
+          "cut": "published"
+        },
+        "set": {
+          "step": "published",
+          "phase": "check"
+        }
+      },
+      {
+        "id": "verify_ok",
+        "when": {
+          "phase": "check",
+          "evidence": "ok"
+        },
+        "set": {
+          "phase": "ready",
+          "gate": "open"
+        }
+      },
+      {
+        "id": "verify_missing",
+        "when": {
+          "phase": "check",
+          "evidence": "missing"
+        },
+        "set": {
+          "phase": "ready",
+          "gate": "open"
+        }
+      },
+      {
+        "id": "hold_receipt",
+        "when": {
+          "phase": "check",
+          "evidence": "receipt",
+          "repair": "no",
+          "fixed": "no"
+        },
+        "set": {
+          "phase": "halt"
+        }
+      },
+      {
+        "id": "request_repair_receipt",
+        "when": {
+          "phase": "check",
+          "evidence": "receipt",
+          "repair": "yes",
+          "fixed": "no"
+        },
+        "set": {
+          "phase": "repairing"
+        }
+      },
+      {
+        "id": "hold_summary",
+        "when": {
+          "phase": "check",
+          "evidence": "summary",
+          "repair": "no",
+          "fixed": "no"
+        },
+        "set": {
+          "phase": "halt"
+        }
+      },
+      {
+        "id": "request_repair_summary",
+        "when": {
+          "phase": "check",
+          "evidence": "summary",
+          "repair": "yes",
+          "fixed": "no"
+        },
+        "set": {
+          "phase": "repairing"
+        }
+      },
+      {
+        "id": "hold_index",
+        "when": {
+          "phase": "check",
+          "evidence": "index",
+          "repair": "no",
+          "fixed": "no"
+        },
+        "set": {
+          "phase": "halt"
+        }
+      },
+      {
+        "id": "request_repair_index",
+        "when": {
+          "phase": "check",
+          "evidence": "index",
+          "repair": "yes",
+          "fixed": "no"
+        },
+        "set": {
+          "phase": "repairing"
+        }
+      },
+      {
+        "id": "external_repair",
+        "when": {
+          "phase": "repairing"
+        },
+        "set": {
+          "phase": "check",
+          "fixed": "yes"
+        }
+      },
+      {
+        "id": "verify_repair",
+        "when": {
+          "phase": "check",
+          "fixed": "yes"
+        },
+        "set": {
+          "phase": "ready",
+          "gate": "open"
+        }
+      },
+      {
+        "id": "interrupt",
+        "when": {
+          "phase": "ready",
+          "retry": "unused"
+        },
+        "set": {
+          "phase": "retry",
+          "retry": "spent"
+        }
+      },
+      {
+        "id": "restart",
+        "when": {
+          "phase": "retry"
+        },
+        "set": {
+          "phase": "check"
+        }
+      },
+      {
+        "id": "sign",
+        "when": {
+          "phase": "ready",
+          "step": "verified"
+        },
+        "set": {
+          "step": "signed",
+          "effect": "changed"
+        }
+      },
+      {
+        "id": "register",
+        "when": {
+          "phase": "ready",
+          "step": "signed"
+        },
+        "set": {
+          "step": "registered",
+          "effect": "changed"
+        }
+      },
+      {
+        "id": "publish_part",
+        "when": {
+          "phase": "ready",
+          "step": "registered"
+        },
+        "set": {
+          "step": "partial",
+          "effect": "changed"
+        }
+      },
+      {
+        "id": "publish_rest",
+        "when": {
+          "phase": "ready",
+          "step": "partial"
+        },
+        "set": {
+          "step": "published",
+          "effect": "changed"
+        }
+      },
+      {
+        "id": "retire",
+        "when": {
+          "phase": "ready",
+          "step": "published"
+        },
+        "set": {
+          "step": "retired",
+          "effect": "changed",
+          "phase": "done",
+          "journal": "removed"
+        }
+      }
+    ],
+    "invariants": [
+      {
+        "id": "SAFE",
+        "when": {
+          "gate": "closed"
+        },
+        "assert": {
+          "effect": "none",
+          "journal": "kept"
+        }
+      },
+      {
+        "id": "ORDER",
+        "when": {
+          "journal": "removed"
+        },
+        "assert": {
+          "step": "retired"
+        }
+      },
+      {
+        "id": "SAFE_receipt",
+        "when": {
+          "evidence": "receipt",
+          "fixed": "no"
+        },
+        "assert": {
+          "effect": "none",
+          "journal": "kept"
+        }
+      },
+      {
+        "id": "SAFE_summary",
+        "when": {
+          "evidence": "summary",
+          "fixed": "no"
+        },
+        "assert": {
+          "effect": "none",
+          "journal": "kept"
+        }
+      },
+      {
+        "id": "SAFE_index",
+        "when": {
+          "evidence": "index",
+          "fixed": "no"
+        },
+        "assert": {
+          "effect": "none",
+          "journal": "kept"
+        }
+      }
+    ],
+    "goals": [
+      {
+        "id": "GOAL-01",
+        "state": {
+          "phase": "done",
+          "fixed": "yes"
+        }
+      },
+      {
+        "id": "GOAL-02",
+        "state": {
+          "phase": "halt"
+        }
+      }
+    ]
+  },
+  "terminal_states": [
+    {
+      "id": "DONE",
+      "when": {
+        "phase": "done"
+      }
+    },
+    {
+      "id": "HOLD",
+      "when": {
+        "phase": "halt"
+      }
+    }
+  ],
+  "postconditions": [
+    {
+      "id": "POST-001",
+      "when": {
+        "initial.expected_decision": true
+      },
+      "assert": {
+        "final.phase": "done",
+        "final.step": "retired",
+        "final.journal": "removed"
+      }
+    },
+    {
+      "id": "POST-002",
+      "when": {
+        "initial.expected_decision": false
+      },
+      "assert": {
+        "final.phase": "halt",
+        "final.step": "$initial.cut",
+        "final.journal": "kept",
+        "final.effect": "none"
+      }
+    }
+  ]
+}

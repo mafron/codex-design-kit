@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>証拠の鮮度 | Codex Design Kit 3.2 Preview</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f7;color:#173346;margin:0;font:16px/1.75 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:32px 5%}header{background:#102d40;border-radius:16px;padding:30px 5%;color:white}
+header small{letter-spacing:.12em;color:#8ce3d7;font-weight:700}h1{line-height:1.35;font-size:clamp(24px,4vw,36px);margin:14px 0}
+h2{font-size:21px;margin:30px 0 10px}p{margin:6px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+article{background:white;padding:16px 22px;border-top:4px solid #198477;border-radius:5px}
+article:first-child{border-color:#9caeb6}strong{color:#006c60}code{font:14px/1.6 monospace;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:left;background:white}
+th,td{padding:11px 13px;border-bottom:1px solid #dfe7ea}th{background:#dfebee;font-size:14px}
+aside{margin:26px 0 14px;background:#fff2df;color:#763b09;border-radius:10px;padding:16px 22px}
+footer{color:#4f666f;font-size:14px}b{font-weight:700}td:nth-child(2){font-weight:700}
+@media(max-width:680px){section{grid-template-columns:1fr}main{padding:16px 3%}td,th{padding:8px 5px;font-size:13px}td code{font-size:11px}}
+@media print{main{padding:0}body{font-size:12px}header{color:#173346;background:white;padding:0}header small{color:#177a72}h2{margin-top:16px}td,th{padding:6px}}
+</style><main><header><small>CODEX DESIGN KIT　/　3.2 PREVIEW</small>
+<h1>署名が有効でも、最新とは限らない</h1>
+<p>同じ70件に合格した実行 A と B を用意し、B の後に成功参照だけを A に戻しました。新しい監査では、台帳から求めた直近の成功と参照先の違いを検出しました。</p></header><h2>実行順と監査結果</h2><section><article>01　先の成功 A<br><code>RUN-1421f8334bef4de9895f4b0994e8f845</code>
+    <p>差し替え後の成功参照</p></article><article>02　直近の成功 B<br><code>RUN-b6bd6119b3e24604a83afb0dc6df4789</code>
+    <p>台帳から確定した成功参照</p></article></section>
+    <p>両実行に共通する検証内容の SHA-256<br><code>742fdca1ace8392e68aa78f4bf773e73af4f4e80f1733cd003e8467554417bd9</code></p>
+    <h2>配送先変更サンプルでの実測</h2><table><tr><th>条件</th><th>判定</th><th>観測内容</th></tr><tr><td>通常の公開鍵監査</td><td>PASS</td><td>70件を再評価し一致</td></tr><tr><td>成功参照を A に戻す • v3.1</td><td>PASS</td><td>A と B は個別に合格</td></tr><tr><td>成功参照を A に戻す • v3.2</td><td>BLOCKED</td><td><code>STALE_SUCCESS_POINTER</code></td></tr><tr><td>証拠一式だけを A に戻す</td><td>BLOCKED</td><td><code>LOG_LENGTH_MISMATCH</code></td></tr><tr><td>B の後に設定不正で実行</td><td>BLOCKED</td><td><code>INVALID_HISTORY_CONFIGURATION</code></td></tr><tr><td>保留後に B を過去の成功として照会</td><td>PASS</td><td>historical = true</td></tr><tr><td>B を失効して成功を照会</td><td>BLOCKED</td><td><code>RUN_REVOKED</code></td></tr><tr><td>証拠と外部の基準をともに A に戻す</td><td>PASS</td><td>検出不能。下記の制約を参照</td></tr></table><aside><b>この試作で保証できる範囲</b>
+    <p>公開鍵と台帳末尾を保持する head.json まで過去に戻すと、古い成功を受理します。本番では、独立した管理者が最新の基準を保護し、監査時に取得できる仕組みが必要です。</p></aside>
+    <footer>同一端末での実証 ｜ Ed25519 ｜ 同梱エンジン ｜ 統合承認 BLOCKED<br>
+    PASS は回帰試験の期待判定との一致を表します。監査時にモデル探索を再実行していません。</footer></main></html>

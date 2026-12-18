@@ -1,0 +1,679 @@
+{
+  "expectations_met": true,
+  "history": {
+    "control_without": "PASS_MODEL_ONLY",
+    "enabled": "FAIL",
+    "invalid": [
+      {
+        "configuration": [],
+        "result": {
+          "cases": [],
+          "code": "INVALID_HISTORY_CONFIGURATION",
+          "detail": "[] should be non-empty\n\nFailed validating 'minItems' in schema:\n    {'type': 'array',\n     'minItems': 1,\n     'items': {'type': 'object',\n               'required': ['id', 'trigger', 'freeze'],\n               'properties': {'id': {'type': 'string',\n                                     'pattern': '^",
+          "implementation": "NOT_RUN",
+          "integration": "BLOCKED",
+          "status": "BLOCKED"
+        }
+      },
+      {
+        "configuration": null,
+        "result": {
+          "cases": [],
+          "code": "INVALID_HISTORY_CONFIGURATION",
+          "detail": "None is not of type 'array'\n\nFailed validating 'type' in schema:\n    {'type': 'array',\n     'minItems': 1,\n     'items': {'type': 'object',\n               'required': ['id', 'trigger', 'freeze'],\n               'properties': {'id': {'type': 'string',\n                                     'pattern': '",
+          "implementation": "NOT_RUN",
+          "integration": "BLOCKED",
+          "status": "BLOCKED"
+        }
+      },
+      {
+        "configuration": false,
+        "result": {
+          "cases": [],
+          "code": "INVALID_HISTORY_CONFIGURATION",
+          "detail": "False is not of type 'array'\n\nFailed validating 'type' in schema:\n    {'type': 'array',\n     'minItems': 1,\n     'items': {'type': 'object',\n               'required': ['id', 'trigger', 'freeze'],\n               'properties': {'id': {'type': 'string',\n                                     'pattern': ",
+          "implementation": "NOT_RUN",
+          "integration": "BLOCKED",
+          "status": "BLOCKED"
+        }
+      },
+      {
+        "configuration": {},
+        "result": {
+          "cases": [],
+          "code": "INVALID_HISTORY_CONFIGURATION",
+          "detail": "{} is not of type 'array'\n\nFailed validating 'type' in schema:\n    {'type': 'array',\n     'minItems': 1,\n     'items': {'type': 'object',\n               'required': ['id', 'trigger', 'freeze'],\n               'properties': {'id': {'type': 'string',\n                                     'pattern': '^[",
+          "implementation": "NOT_RUN",
+          "integration": "BLOCKED",
+          "status": "BLOCKED"
+        }
+      },
+      {
+        "configuration": "",
+        "result": {
+          "cases": [],
+          "code": "INVALID_HISTORY_CONFIGURATION",
+          "detail": "'' is not of type 'array'\n\nFailed validating 'type' in schema:\n    {'type': 'array',\n     'minItems': 1,\n     'items': {'type': 'object',\n               'required': ['id', 'trigger', 'freeze'],\n               'properties': {'id': {'type': 'string',\n                                     'pattern': '^[",
+          "implementation": "NOT_RUN",
+          "integration": "BLOCKED",
+          "status": "BLOCKED"
+        }
+      },
+      {
+        "configuration": 0,
+        "result": {
+          "cases": [],
+          "code": "INVALID_HISTORY_CONFIGURATION",
+          "detail": "0 is not of type 'array'\n\nFailed validating 'type' in schema:\n    {'type': 'array',\n     'minItems': 1,\n     'items': {'type': 'object',\n               'required': ['id', 'trigger', 'freeze'],\n               'properties': {'id': {'type': 'string',\n                                     'pattern': '^[a",
+          "implementation": "NOT_RUN",
+          "integration": "BLOCKED",
+          "status": "BLOCKED"
+        }
+      }
+    ]
+  },
+  "replay": {
+    "delete": {
+      "coverage": "BLOCKED",
+      "issues": [
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.changes"
+        },
+        {
+          "code": "OBSERVATION_HASH_MISMATCH"
+        },
+        {
+          "code": "OBSERVATION_INCOMPLETE",
+          "reasons": [
+            "COUNT",
+            "EVIDENCE_BINDING",
+            "SEQUENCE",
+            "SNAPSHOT_HASH"
+          ]
+        }
+      ]
+    },
+    "drop_both": {
+      "coverage": "BLOCKED",
+      "issues": [
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.changes"
+        },
+        {
+          "code": "OBSERVATION_HASH_MISMATCH"
+        },
+        {
+          "code": "OBSERVATION_INCOMPLETE",
+          "reasons": [
+            "COUNT",
+            "EVIDENCE_BINDING",
+            "LEDGER_HASH",
+            "SEQUENCE"
+          ]
+        }
+      ]
+    },
+    "duplicate": {
+      "coverage": "BLOCKED",
+      "issues": [
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.changes"
+        },
+        {
+          "code": "OBSERVATION_HASH_MISMATCH"
+        },
+        {
+          "code": "OBSERVATION_INCOMPLETE",
+          "reasons": [
+            "EVIDENCE_BINDING",
+            "SEQUENCE",
+            "SNAPSHOT_HASH"
+          ]
+        }
+      ]
+    },
+    "edit": {
+      "coverage": "BLOCKED",
+      "issues": [
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.changes"
+        },
+        {
+          "code": "OBSERVATION_HASH_MISMATCH"
+        },
+        {
+          "code": "OBSERVATION_INCOMPLETE",
+          "reasons": [
+            "EVIDENCE_BINDING",
+            "SNAPSHOT_HASH"
+          ]
+        }
+      ]
+    },
+    "remove_ledger": {
+      "coverage": "BLOCKED",
+      "issues": [
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.changes"
+        },
+        {
+          "code": "OBSERVATION_HASH_MISMATCH"
+        },
+        {
+          "code": "OBSERVATION_INCOMPLETE",
+          "reasons": [
+            "EVIDENCE_BINDING",
+            "MALFORMED"
+          ]
+        }
+      ]
+    },
+    "reorder": {
+      "coverage": "BLOCKED",
+      "issues": [
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.changes"
+        },
+        {
+          "code": "OBSERVATION_HASH_MISMATCH"
+        },
+        {
+          "code": "OBSERVATION_INCOMPLETE",
+          "reasons": [
+            "EVIDENCE_BINDING",
+            "SEQUENCE",
+            "SNAPSHOT_HASH"
+          ]
+        }
+      ]
+    },
+    "untouched": {
+      "coverage": "COMPLETE_WITHIN_SCOPE",
+      "issues": [
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.changes"
+        },
+        {
+          "code": "PUBLISHED_CHANGE",
+          "expected": "old",
+          "observed": "new",
+          "snapshot": 2
+        }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "observation": {
+        "boundaries": [
+          {
+            "boundary": "COMMIT",
+            "db": {
+              "changes": [
+                [
+                  "pending",
+                  "old",
+                  0,
+                  "pending",
+                  "new",
+                  0
+                ]
+              ],
+              "notices": [],
+              "orders": [
+                [
+                  1,
+                  "pending",
+                  "new",
+                  0
+                ]
+              ],
+              "receipts": []
+            },
+            "route": "EXPLICIT",
+            "seq": 1
+          }
+        ],
+        "boundary_count": 1,
+        "complete": true,
+        "coverage": "COMPLETE_WITHIN_SCOPE",
+        "errors": [],
+        "independent": true,
+        "ledger": [
+          {
+            "boundary": "COMMIT",
+            "route": "EXPLICIT",
+            "seq": 1,
+            "snapshot_sha256": "ce101b1840bda62677069d1e070cfe410e541bb3cd9bf76f3eb49891c33ae238"
+          }
+        ],
+        "ledger_sha256": "ffedcd230cd563d017c29fe2d9ed01a9d97a4ac42ebbe8ad7c9745c3259f03ce",
+        "observed": [
+          "before",
+          "after",
+          "successful monitored boundaries via separate read connection"
+        ],
+        "read_errors": [],
+        "required_coverage_met": true,
+        "scope": "INSTRUMENTED_SQLITE",
+        "supported_boundaries": [
+          "EXPLICIT_COMMIT",
+          "EXPLICIT_ROLLBACK",
+          "SQL_COMMIT",
+          "SQL_ROLLBACK",
+          "CONTEXT_MANAGER_COMMIT",
+          "CONTEXT_MANAGER_ROLLBACK"
+        ],
+        "unobserved": [
+          "uncommitted intermediate values",
+          "writers outside instrumented factory",
+          "intervals between observations",
+          "schedules not executed"
+        ],
+        "unsupported_boundaries": [
+          "EXECUTESCRIPT",
+          "SAVEPOINT",
+          "AUTOCOMMIT_WRITE",
+          "CUSTOM_CURSOR",
+          "IMPLICIT_CLOSE",
+          "EXTERNAL_WRITER",
+          "UNINSTRUMENTED_CONNECTION"
+        ],
+        "unsupported_seen": []
+      },
+      "operation": "COMMIT",
+      "route": "EXPLICIT",
+      "verified": true
+    },
+    {
+      "observation": {
+        "boundaries": [
+          {
+            "boundary": "ROLLBACK",
+            "db": {
+              "changes": [],
+              "notices": [],
+              "orders": [
+                [
+                  1,
+                  "pending",
+                  "old",
+                  0
+                ]
+              ],
+              "receipts": []
+            },
+            "route": "EXPLICIT",
+            "seq": 1
+          }
+        ],
+        "boundary_count": 1,
+        "complete": true,
+        "coverage": "COMPLETE_WITHIN_SCOPE",
+        "errors": [],
+        "independent": true,
+        "ledger": [
+          {
+            "boundary": "ROLLBACK",
+            "route": "EXPLICIT",
+            "seq": 1,
+            "snapshot_sha256": "acb461ffabcb01cb4d5571451f75f6046b55a893616ae2191765a0d72b9300b3"
+          }
+        ],
+        "ledger_sha256": "94a6ca3ac1a3db28e1123c2cee86d994e7a49ad82f3e35a6fca2f3db0565e6ff",
+        "observed": [
+          "before",
+          "after",
+          "successful monitored boundaries via separate read connection"
+        ],
+        "read_errors": [],
+        "required_coverage_met": true,
+        "scope": "INSTRUMENTED_SQLITE",
+        "supported_boundaries": [
+          "EXPLICIT_COMMIT",
+          "EXPLICIT_ROLLBACK",
+          "SQL_COMMIT",
+          "SQL_ROLLBACK",
+          "CONTEXT_MANAGER_COMMIT",
+          "CONTEXT_MANAGER_ROLLBACK"
+        ],
+        "unobserved": [
+          "uncommitted intermediate values",
+          "writers outside instrumented factory",
+          "intervals between observations",
+          "schedules not executed"
+        ],
+        "unsupported_boundaries": [
+          "EXECUTESCRIPT",
+          "SAVEPOINT",
+          "AUTOCOMMIT_WRITE",
+          "CUSTOM_CURSOR",
+          "IMPLICIT_CLOSE",
+          "EXTERNAL_WRITER",
+          "UNINSTRUMENTED_CONNECTION"
+        ],
+        "unsupported_seen": []
+      },
+      "operation": "ROLLBACK",
+      "route": "EXPLICIT",
+      "verified": true
+    },
+    {
+      "observation": {
+        "boundaries": [
+          {
+            "boundary": "COMMIT",
+            "db": {
+              "changes": [
+                [
+                  "pending",
+                  "old",
+                  0,
+                  "pending",
+                  "new",
+                  0
+                ]
+              ],
+              "notices": [],
+              "orders": [
+                [
+                  1,
+                  "pending",
+                  "new",
+                  0
+                ]
+              ],
+              "receipts": []
+            },
+            "route": "SQL",
+            "seq": 1
+          }
+        ],
+        "boundary_count": 1,
+        "complete": true,
+        "coverage": "COMPLETE_WITHIN_SCOPE",
+        "errors": [],
+        "independent": true,
+        "ledger": [
+          {
+            "boundary": "COMMIT",
+            "route": "SQL",
+            "seq": 1,
+            "snapshot_sha256": "ce101b1840bda62677069d1e070cfe410e541bb3cd9bf76f3eb49891c33ae238"
+          }
+        ],
+        "ledger_sha256": "0d5df7e1270bc3e476596bfe675a4fe567cd99367c06215de1281cebc8ba980b",
+        "observed": [
+          "before",
+          "after",
+          "successful monitored boundaries via separate read connection"
+        ],
+        "read_errors": [],
+        "required_coverage_met": true,
+        "scope": "INSTRUMENTED_SQLITE",
+        "supported_boundaries": [
+          "EXPLICIT_COMMIT",
+          "EXPLICIT_ROLLBACK",
+          "SQL_COMMIT",
+          "SQL_ROLLBACK",
+          "CONTEXT_MANAGER_COMMIT",
+          "CONTEXT_MANAGER_ROLLBACK"
+        ],
+        "unobserved": [
+          "uncommitted intermediate values",
+          "writers outside instrumented factory",
+          "intervals between observations",
+          "schedules not executed"
+        ],
+        "unsupported_boundaries": [
+          "EXECUTESCRIPT",
+          "SAVEPOINT",
+          "AUTOCOMMIT_WRITE",
+          "CUSTOM_CURSOR",
+          "IMPLICIT_CLOSE",
+          "EXTERNAL_WRITER",
+          "UNINSTRUMENTED_CONNECTION"
+        ],
+        "unsupported_seen": []
+      },
+      "operation": "COMMIT",
+      "route": "SQL",
+      "verified": true
+    },
+    {
+      "observation": {
+        "boundaries": [
+          {
+            "boundary": "ROLLBACK",
+            "db": {
+              "changes": [],
+              "notices": [],
+              "orders": [
+                [
+                  1,
+                  "pending",
+                  "old",
+                  0
+                ]
+              ],
+              "receipts": []
+            },
+            "route": "SQL",
+            "seq": 1
+          }
+        ],
+        "boundary_count": 1,
+        "complete": true,
+        "coverage": "COMPLETE_WITHIN_SCOPE",
+        "errors": [],
+        "independent": true,
+        "ledger": [
+          {
+            "boundary": "ROLLBACK",
+            "route": "SQL",
+            "seq": 1,
+            "snapshot_sha256": "acb461ffabcb01cb4d5571451f75f6046b55a893616ae2191765a0d72b9300b3"
+          }
+        ],
+        "ledger_sha256": "c720e5f8e4f7d9172aba4b0bd6be66b4c57eefa1bfc75666590c569e2cbba8f0",
+        "observed": [
+          "before",
+          "after",
+          "successful monitored boundaries via separate read connection"
+        ],
+        "read_errors": [],
+        "required_coverage_met": true,
+        "scope": "INSTRUMENTED_SQLITE",
+        "supported_boundaries": [
+          "EXPLICIT_COMMIT",
+          "EXPLICIT_ROLLBACK",
+          "SQL_COMMIT",
+          "SQL_ROLLBACK",
+          "CONTEXT_MANAGER_COMMIT",
+          "CONTEXT_MANAGER_ROLLBACK"
+        ],
+        "unobserved": [
+          "uncommitted intermediate values",
+          "writers outside instrumented factory",
+          "intervals between observations",
+          "schedules not executed"
+        ],
+        "unsupported_boundaries": [
+          "EXECUTESCRIPT",
+          "SAVEPOINT",
+          "AUTOCOMMIT_WRITE",
+          "CUSTOM_CURSOR",
+          "IMPLICIT_CLOSE",
+          "EXTERNAL_WRITER",
+          "UNINSTRUMENTED_CONNECTION"
+        ],
+        "unsupported_seen": []
+      },
+      "operation": "ROLLBACK",
+      "route": "SQL",
+      "verified": true
+    },
+    {
+      "observation": {
+        "boundaries": [
+          {
+            "boundary": "COMMIT",
+            "db": {
+              "changes": [
+                [
+                  "pending",
+                  "old",
+                  0,
+                  "pending",
+                  "new",
+                  0
+                ]
+              ],
+              "notices": [],
+              "orders": [
+                [
+                  1,
+                  "pending",
+                  "new",
+                  0
+                ]
+              ],
+              "receipts": []
+            },
+            "route": "CONTEXT_MANAGER",
+            "seq": 1
+          }
+        ],
+        "boundary_count": 1,
+        "complete": true,
+        "coverage": "COMPLETE_WITHIN_SCOPE",
+        "errors": [],
+        "independent": true,
+        "ledger": [
+          {
+            "boundary": "COMMIT",
+            "route": "CONTEXT_MANAGER",
+            "seq": 1,
+            "snapshot_sha256": "ce101b1840bda62677069d1e070cfe410e541bb3cd9bf76f3eb49891c33ae238"
+          }
+        ],
+        "ledger_sha256": "c419e0ca2ccc2c2a928a442da5fc1b3d7919abb55bcd2e0b9cfc1b682f9165b9",
+        "observed": [
+          "before",
+          "after",
+          "successful monitored boundaries via separate read connection"
+        ],
+        "read_errors": [],
+        "required_coverage_met": true,
+        "scope": "INSTRUMENTED_SQLITE",
+        "supported_boundaries": [
+          "EXPLICIT_COMMIT",
+          "EXPLICIT_ROLLBACK",
+          "SQL_COMMIT",
+          "SQL_ROLLBACK",
+          "CONTEXT_MANAGER_COMMIT",
+          "CONTEXT_MANAGER_ROLLBACK"
+        ],
+        "unobserved": [
+          "uncommitted intermediate values",
+          "writers outside instrumented factory",
+          "intervals between observations",
+          "schedules not executed"
+        ],
+        "unsupported_boundaries": [
+          "EXECUTESCRIPT",
+          "SAVEPOINT",
+          "AUTOCOMMIT_WRITE",
+          "CUSTOM_CURSOR",
+          "IMPLICIT_CLOSE",
+          "EXTERNAL_WRITER",
+          "UNINSTRUMENTED_CONNECTION"
+        ],
+        "unsupported_seen": []
+      },
+      "operation": "COMMIT",
+      "route": "CONTEXT_MANAGER",
+      "verified": true
+    },
+    {
+      "observation": {
+        "boundaries": [
+          {
+            "boundary": "ROLLBACK",
+            "db": {
+              "changes": [],
+              "notices": [],
+              "orders": [
+                [
+                  1,
+                  "pending",
+                  "old",
+                  0
+                ]
+              ],
+              "receipts": []
+            },
+            "route": "CONTEXT_MANAGER",
+            "seq": 1
+          }
+        ],
+        "boundary_count": 1,
+        "complete": true,
+        "coverage": "COMPLETE_WITHIN_SCOPE",
+        "errors": [],
+        "independent": true,
+        "ledger": [
+          {
+            "boundary": "ROLLBACK",
+            "route": "CONTEXT_MANAGER",
+            "seq": 1,
+            "snapshot_sha256": "acb461ffabcb01cb4d5571451f75f6046b55a893616ae2191765a0d72b9300b3"
+          }
+        ],
+        "ledger_sha256": "398cd7b7eeae46513327b1e35ad073b9ced508618f3e76d2b5b4d7f705c7b7d8",
+        "observed": [
+          "before",
+          "after",
+          "successful monitored boundaries via separate read connection"
+        ],
+        "read_errors": [],
+        "required_coverage_met": true,
+        "scope": "INSTRUMENTED_SQLITE",
+        "supported_boundaries": [
+          "EXPLICIT_COMMIT",
+          "EXPLICIT_ROLLBACK",
+          "SQL_COMMIT",
+          "SQL_ROLLBACK",
+          "CONTEXT_MANAGER_COMMIT",
+          "CONTEXT_MANAGER_ROLLBACK"
+        ],
+        "unobserved": [
+          "uncommitted intermediate values",
+          "writers outside instrumented factory",
+          "intervals between observations",
+          "schedules not executed"
+        ],
+        "unsupported_boundaries": [
+          "EXECUTESCRIPT",
+          "SAVEPOINT",
+          "AUTOCOMMIT_WRITE",
+          "CUSTOM_CURSOR",
+          "IMPLICIT_CLOSE",
+          "EXTERNAL_WRITER",
+          "UNINSTRUMENTED_CONNECTION"
+        ],
+        "unsupported_seen": []
+      },
+      "operation": "ROLLBACK",
+      "route": "CONTEXT_MANAGER",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>証拠と最新状態の照合 ｜ Codex Design Kit 3.2 RC</title>
+    <style>*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#193747;font:15px/1.7 system-ui,sans-serif}
+    main{max-width:1000px;padding:30px 4%;margin:auto}header{background:#132f44;border-radius:15px;padding:24px 5%;color:white}
+    small{letter-spacing:.13em;color:#79ded0;font-weight:bold}h1{margin:12px 0 8px;font-size:clamp(22px,4vw,34px);line-height:1.35}
+    p{margin:4px 0}h2{font-size:20px;margin:22px 0 8px}svg{width:100%;height:auto;display:block;margin:12px auto}
+    table{width:100%;background:white;border-collapse:collapse;text-align:left}th,td{padding:9px 11px;border-bottom:1px solid #d9e3e8}
+    th{background:#dce8ec;color:#18364b}td:nth-child(2){font-weight:bold}code{font-size:13px;overflow-wrap:anywhere}
+    tr.warn,aside{background:#fff0d8;color:#813e12}aside{padding:12px 18px;margin:18px 0;border-radius:10px}
+    footer{color:#4d697a;font-size:13px}@media(max-width:620px){main{padding:10px 2%}td,th,code{font-size:11px;padding:5px 3px}}
+    @media print{main{padding:0}header{background:none;color:#152c39;padding:0}h1{font-size:22px}th,td{padding:5px}body{font-size:12px}}
+    </style><main><header><small>CODEX DESIGN KIT　/　3.2 RC</small>
+    <h1>どこまで巻き戻すと、古い成功が通るか</h1>
+    <p>同じ70件に成功した実行 A と B を使い、証拠・照合先・監査側の控えを別々に戻して検査しました。</p></header>
+    <svg viewBox="0 0 840 184" role="img" aria-label="公開資料がAに戻っても照合先Bが検出する。照合先までAに戻った場合は監査側の控えBで検出する">
+    <g font-family="system-ui" font-size="17" fill="#15374b" text-anchor="middle">
+    <text x="127" y="29">公開資料と基準</text><text x="420" y="29">別プロセスの台帳</text><text x="713" y="29">監査側の控え</text>
+    <path stroke="#71889a" stroke-width="2" d="M127 71H713 M127 144H713"/>
+    <g fill="#fff" stroke="#b3cad3"><rect x="8" y="45" width="238" height="52" rx="9"/><rect x="594" y="45" width="238" height="52" rx="9"/>
+    <rect x="8" y="118" width="238" height="52" rx="9"/><rect x="301" y="118" width="238" height="52" rx="9"/></g>
+    <g fill="#0e706b"><rect x="301" y="45" width="238" height="52" rx="9"/><rect x="594" y="118" width="238" height="52" rx="9"/></g>
+    <text x="127" y="77">A に復元</text><text x="420" y="77" fill="white">B を保持 → 検出</text><text x="713" y="77">不要</text>
+    <text x="127" y="150">A に復元</text><text x="420" y="150">A に復元</text><text x="713" y="150" fill="white">B を保持 → 検出</text></g></svg>
+    <h2>10条件の実測</h2><table><tr><th>操作</th><th>監査判定</th><th>診断・解釈</th></tr><tr><td>通常のオンライン監査</td><td>PASS</td><td>70件の再評価に一致</td></tr><tr><td>成功参照だけを A に戻す</td><td>BLOCKED</td><td><code>STALE_SUCCESS_POINTER</code></td></tr><tr class="warn"><td>証拠と基準を A に戻す · Preview</td><td>PASS</td><td>以前の成功を受理</td></tr><tr><td>証拠と基準を A に戻す · RC</td><td>BLOCKED</td><td><code>ANCHOR_ROLLBACK</code></td></tr><tr class="warn"><td>照合先も A に戻す · 控えなし</td><td>PASS</td><td>古い成功を受理。検出不能</td></tr><tr><td>照合先も A に戻す · B の控えあり</td><td>BLOCKED</td><td><code>WITNESS_ROLLBACK</code></td></tr><tr><td>B の後に不正設定で実行</td><td>BLOCKED</td><td><code>INVALID_HISTORY_CONFIGURATION</code></td></tr><tr><td>保留後に B を履歴として照会</td><td>PASS</td><td>historical = true</td></tr><tr><td>失効後の B を照会</td><td>BLOCKED</td><td><code>RUN_REVOKED</code></td></tr><tr><td>公開資料だけで再評価</td><td>BLOCKED</td><td>70件一致。鮮度は不明</td></tr></table><aside><b>残る境界</b><p>すべての記録を同じ過去に戻せる場合は検出できません。控えが示すのは、少なくともそこまで進んでいたという事実です。最新の連番には、独立して保護された照合先が必要です。</p></aside>
+    <footer>同一端末・同一ユーザーでの実験 ｜ 署名用の鍵を役割別に分離 ｜ 統合承認 BLOCKED<br>
+    監査時のモデル探索は未実施。署名済みの実行資料について、保存された観測結果から実装判定を再評価しました。</footer></main></html>

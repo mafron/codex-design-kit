@@ -1,0 +1,2622 @@
+[
+  {
+    "errors": [],
+    "expected": "PASS_MODEL_ONLY",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "normal",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+    "status": "PASS_MODEL_ONLY"
+  },
+  {
+    "errors": [
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "FREEZE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "published",
+          "shipment": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "publish"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M14",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 5,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "8ee8bb54e01e2488c56e94fd522413e0d93d84b1fff15ec7980eb367ffa427f9",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "FREEZE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "altered",
+          "shipment": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "outside_commit"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M16",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 5,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "fead8473ee854801cddf8edf22c2441bac8f34fc67486e43402259e8ff2d7cde",
+    "status": "FAIL"
+  },
+  {
+    "errors": [],
+    "expected": "PASS_MODEL_ONLY",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M17",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 5,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "932ba451c71aa637bfd7a2d3a579ed0f07ab874b86a1ba131baecd7219c2a38c",
+    "status": "PASS_MODEL_ONLY"
+  },
+  {
+    "errors": [
+      {
+        "code": "DEADLOCK",
+        "id": "",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "granted",
+          "shipment": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship"
+        ]
+      },
+      {
+        "code": "UNREACHABLE_GOAL",
+        "id": "GOAL-02"
+      }
+    ],
+    "expected": "FAIL",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": false,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M18",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": false,
+        "must_finish_correctly": false,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "f6a91e1a7fb71bc38446ead5b40866de0a77729f0a68438092aa65bb299474b3",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "REQUIRED_EVENT_MISSING",
+        "id": "commit",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "done",
+          "shipment": "pending"
+        },
+        "trace": [
+          "check_granted",
+          "write",
+          "finish"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M19",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "1a56b1f5ff8497ac3e218f21a6f0e1bdfebc5c9a85aca67577fd6d598e205887",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "POSTCONDITION_FAILED",
+        "id": "commit",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "granted",
+          "shipment": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "reject"
+        ]
+      },
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "FREEZE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "settled",
+          "shipment": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "reject"
+        ]
+      },
+      {
+        "code": "UNREACHABLE_GOAL",
+        "id": "GOAL-02"
+      }
+    ],
+    "expected": "FAIL",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M20",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "d31f5f3e1ae8632a762eea831a91a716dbbeaf7b732c233a90e4d246a8fc36b5",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "EVENT_COUNT_EXCEEDED",
+        "id": "commit",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "done",
+          "shipment": "pending"
+        },
+        "trace": [
+          "check_granted",
+          "write",
+          "repeat",
+          "finish_twice"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M21",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 8,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "d8d645704f1dc21bb1a308c33ff7a86e08826d28fe64169afeaea18fde3bf028",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "NONTERMINATING_CYCLE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        }
+      }
+    ],
+    "expected": "FAIL",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": false,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M22",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": false,
+        "must_finish_correctly": false,
+        "paths": 6,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "f265f7e32cb72ae1cfd99c1a132af7ac4e699ce88eef673eebe1169eda08433e",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "POSTCONDITION_FAILED",
+        "id": "commit",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "granted",
+          "shipment": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "write"
+        ]
+      },
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "FREEZE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "settled",
+          "shipment": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "write"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M23",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 3,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "ff64d3ac23b619c44704d1508bcd4fa1f30037748c85744412745c0f6f6e212a",
+    "status": "FAIL"
+  },
+  {
+    "errors": [],
+    "expected": "PASS_MODEL_ONLY",
+    "history": false,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "EQ",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "c41a76c9e0af0f90cd12d56938b73dae9c34020f3fd641b40222791ba3308c9a",
+    "status": "PASS_MODEL_ONLY"
+  },
+  {
+    "errors": [],
+    "expected": "PASS_MODEL_ONLY",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "normal",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+    "status": "PASS_MODEL_ONLY"
+  },
+  {
+    "errors": [
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "FREEZE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "published",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "publish"
+        ]
+      },
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "v31hist_0_freeze",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "published",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "publish"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M14",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 5,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "b8df75698ab6523148ee0a2e8bb933a913fbdaa60b2f1f286fc7b220e2613371",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "FREEZE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "altered",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "outside_commit"
+        ]
+      },
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "v31hist_0_freeze",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "altered",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "outside_commit"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M16",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 5,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "230c9d5dd04e816c7b48ceaf7a2ae647105c56dc56acda5d73e06bce0d168eeb",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "v31hist_0_freeze",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "new",
+          "phase": "altered",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "outside_commit"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M17",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 5,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "b03ca1924e48abcd20bd690b74f45447db60b3c6c9cb019e9ec657b32686754f",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "DEADLOCK",
+        "id": "",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "granted",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "trace": [
+          "check_granted",
+          "ship"
+        ]
+      },
+      {
+        "code": "UNREACHABLE_GOAL",
+        "id": "GOAL-02"
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": false,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M18",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": false,
+        "must_finish_correctly": false,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "1c8c85c5678f8a62c946392fe2b19df8447b7fa83d16fac13c269119e523edab",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "REQUIRED_EVENT_MISSING",
+        "id": "commit",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "done",
+          "shipment": "pending",
+          "v31hist_0_0": "new",
+          "v31hist_0_1": "pending"
+        },
+        "trace": [
+          "check_granted",
+          "write",
+          "finish"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M19",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "f541287770e3ec6e765b41b9ebd2e964eb00bf87d10be8f241acc6056aff7cd3",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "POSTCONDITION_FAILED",
+        "id": "commit",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "granted",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "reject"
+        ]
+      },
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "FREEZE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "settled",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "reject"
+        ]
+      },
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "v31hist_0_freeze",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "settled",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "reject"
+        ]
+      },
+      {
+        "code": "UNREACHABLE_GOAL",
+        "id": "GOAL-02"
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M20",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "b1949b391c885728b0b0441cd3b57cc14f196a9fe891d5cef1c1eec2d3e905ef",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "EVENT_COUNT_EXCEEDED",
+        "id": "commit",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "done",
+          "shipment": "pending",
+          "v31hist_0_0": "new",
+          "v31hist_0_1": "pending"
+        },
+        "trace": [
+          "check_granted",
+          "write",
+          "repeat",
+          "finish_twice"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M21",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 8,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "ab9bd9382a424d77b8c967fc866bf1803980f8da8cc32c5373a6accf84d22355",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "NONTERMINATING_CYCLE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        }
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": false,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M22",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": false,
+        "must_finish_correctly": false,
+        "paths": 6,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "671816581d2a3c72715a29772780fe874c6bbb36f57d7700befaf27d3e41a4fb",
+    "status": "FAIL"
+  },
+  {
+    "errors": [
+      {
+        "code": "POSTCONDITION_FAILED",
+        "id": "commit",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "granted",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "write"
+        ]
+      },
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "FREEZE",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "settled",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "write"
+        ]
+      },
+      {
+        "code": "INVARIANT_FAILED",
+        "id": "v31hist_0_freeze",
+        "initial": {
+          "actor": "admin",
+          "address": "old",
+          "frozen": "old",
+          "phase": "idle",
+          "shipment": "pending",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "pending"
+        },
+        "state": {
+          "actor": "admin",
+          "address": "new",
+          "frozen": "old",
+          "phase": "settled",
+          "shipment": "shipped",
+          "v31hist_0_0": "old",
+          "v31hist_0_1": "shipped"
+        },
+        "trace": [
+          "check_granted",
+          "ship",
+          "write"
+        ]
+      }
+    ],
+    "expected": "FAIL",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": false
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "M23",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": false,
+        "paths": 3,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "2af8e0f502e3d69493c1a294471c8202b4923fa17ad472c1a4e451f198dc9a53",
+    "status": "FAIL"
+  },
+  {
+    "errors": [],
+    "expected": "PASS_MODEL_ONLY",
+    "history": true,
+    "inputs": [
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "customer",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "pending"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      },
+      {
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "input": {
+          "actor": "admin",
+          "shipment": "shipped"
+        },
+        "must_finish": true,
+        "must_finish_correctly": true
+      }
+    ],
+    "match": true,
+    "name": "EQ",
+    "reference": "55946429bbb5eaa97ba5250e6ad3e186cb3185ababc05588a06f3c82c5a0b8aa",
+    "reference_inputs": [
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 2,
+        "shipment": "pending"
+      },
+      {
+        "actor": "customer",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 4,
+        "shipment": "pending"
+      },
+      {
+        "actor": "admin",
+        "can_finish": true,
+        "can_finish_correctly": true,
+        "must_finish": true,
+        "must_finish_correctly": true,
+        "paths": 1,
+        "shipment": "shipped"
+      }
+    ],
+    "spec_digest": "f8047668d4b80f0949b70e6be452e60206042414326faf2d2eb3019d3db8cf09",
+    "status": "PASS_MODEL_ONLY"
+  }
+]

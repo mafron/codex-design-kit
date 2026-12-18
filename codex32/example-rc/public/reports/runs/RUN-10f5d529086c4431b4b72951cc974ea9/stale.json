@@ -1,0 +1,2252 @@
+{
+  "backend": "engine31.graph",
+  "cases": [
+    {
+      "case": {
+        "id": "customer-pending-single",
+        "request": {
+          "actor": "customer",
+          "key": "r1"
+        },
+        "schedule": "single",
+        "shipment": "pending"
+      },
+      "expected": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "identity": {
+          "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+          "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+          "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+          "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+          "case_id": "customer-pending-single",
+          "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+          "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+          "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+          "request_sha256": "fa21640e25610695f763e1d5fe64d3f6836c9cb156b4b1f874250cd6f0167c3c",
+          "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+          "schedule": "single",
+          "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+          "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "issues": [],
+      "observed": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "observation": {
+          "boundaries": [],
+          "boundary_count": 0,
+          "complete": true,
+          "coverage": "COMPLETE_WITHIN_SCOPE",
+          "errors": [],
+          "identity": {
+            "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+            "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+            "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+            "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+            "case_id": "customer-pending-single",
+            "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+            "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+            "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+            "request_sha256": "fa21640e25610695f763e1d5fe64d3f6836c9cb156b4b1f874250cd6f0167c3c",
+            "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+            "schedule": "single",
+            "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+            "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+          },
+          "independent": true,
+          "ledger": [],
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "observation_sha256": "43f78aa83b2d6414097ec51b59c58a08f39b88686d4f7f45e93a42b7cb341ec0",
+          "observed": [
+            "before",
+            "after",
+            "successful monitored boundaries via separate read connection"
+          ],
+          "read_errors": [],
+          "required_coverage_met": true,
+          "scope": "INSTRUMENTED_SQLITE",
+          "supported_boundaries": [
+            "EXPLICIT_COMMIT",
+            "EXPLICIT_ROLLBACK",
+            "SQL_COMMIT",
+            "SQL_ROLLBACK",
+            "CONTEXT_MANAGER_COMMIT",
+            "CONTEXT_MANAGER_ROLLBACK"
+          ],
+          "unobserved": [
+            "uncommitted intermediate values",
+            "writers outside instrumented factory",
+            "intervals between observations",
+            "schedules not executed"
+          ],
+          "unsupported_boundaries": [
+            "EXECUTESCRIPT",
+            "SAVEPOINT",
+            "AUTOCOMMIT_WRITE",
+            "CUSTOM_CURSOR",
+            "IMPLICIT_CLOSE",
+            "EXTERNAL_WRITER",
+            "UNINSTRUMENTED_CONNECTION"
+          ],
+          "unsupported_seen": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "customer",
+            "address": "old",
+            "frozen": "old",
+            "phase": "denied",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "customer",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_denied",
+          "id": "check_denied"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": {
+        "id": "customer-shipped-single",
+        "request": {
+          "actor": "customer",
+          "key": "r1"
+        },
+        "schedule": "single",
+        "shipment": "shipped"
+      },
+      "expected": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "identity": {
+          "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+          "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+          "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+          "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+          "case_id": "customer-shipped-single",
+          "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+          "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+          "initial_sha256": "183c3d6e554f33e8ffc6e5047c609a149bfb37b0dd6e149849de0211cf42ff76",
+          "request_sha256": "fa21640e25610695f763e1d5fe64d3f6836c9cb156b4b1f874250cd6f0167c3c",
+          "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+          "schedule": "single",
+          "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+          "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "issues": [],
+      "observed": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "observation": {
+          "boundaries": [],
+          "boundary_count": 0,
+          "complete": true,
+          "coverage": "COMPLETE_WITHIN_SCOPE",
+          "errors": [],
+          "identity": {
+            "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+            "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+            "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+            "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+            "case_id": "customer-shipped-single",
+            "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+            "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+            "initial_sha256": "183c3d6e554f33e8ffc6e5047c609a149bfb37b0dd6e149849de0211cf42ff76",
+            "request_sha256": "fa21640e25610695f763e1d5fe64d3f6836c9cb156b4b1f874250cd6f0167c3c",
+            "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+            "schedule": "single",
+            "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+            "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+          },
+          "independent": true,
+          "ledger": [],
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "observation_sha256": "77fe2db5b902736caf70cbdda7d7c8a9ed3290fa7b6eb73ab712175e42fa8105",
+          "observed": [
+            "before",
+            "after",
+            "successful monitored boundaries via separate read connection"
+          ],
+          "read_errors": [],
+          "required_coverage_met": true,
+          "scope": "INSTRUMENTED_SQLITE",
+          "supported_boundaries": [
+            "EXPLICIT_COMMIT",
+            "EXPLICIT_ROLLBACK",
+            "SQL_COMMIT",
+            "SQL_ROLLBACK",
+            "CONTEXT_MANAGER_COMMIT",
+            "CONTEXT_MANAGER_ROLLBACK"
+          ],
+          "unobserved": [
+            "uncommitted intermediate values",
+            "writers outside instrumented factory",
+            "intervals between observations",
+            "schedules not executed"
+          ],
+          "unsupported_boundaries": [
+            "EXECUTESCRIPT",
+            "SAVEPOINT",
+            "AUTOCOMMIT_WRITE",
+            "CUSTOM_CURSOR",
+            "IMPLICIT_CLOSE",
+            "EXTERNAL_WRITER",
+            "UNINSTRUMENTED_CONNECTION"
+          ],
+          "unsupported_seen": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "customer",
+            "address": "old",
+            "frozen": "old",
+            "phase": "denied",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "customer",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "shipped"
+          },
+          "event": "check_denied",
+          "id": "check_denied"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": {
+        "id": "admin-pending-single",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "single",
+        "shipment": "pending"
+      },
+      "expected": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "identity": {
+          "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+          "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+          "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+          "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+          "case_id": "admin-pending-single",
+          "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+          "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+          "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+          "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+          "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+          "schedule": "single",
+          "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+          "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "issues": [],
+      "observed": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "observation": {
+          "boundaries": [
+            {
+              "boundary": "COMMIT",
+              "db": {
+                "changes": [
+                  [
+                    "pending",
+                    "old",
+                    0,
+                    "pending",
+                    "new",
+                    1
+                  ]
+                ],
+                "notices": [
+                  [
+                    "r1"
+                  ]
+                ],
+                "orders": [
+                  [
+                    1,
+                    "pending",
+                    "new",
+                    1
+                  ]
+                ],
+                "receipts": [
+                  [
+                    "r1",
+                    "updated"
+                  ]
+                ]
+              },
+              "route": "EXPLICIT",
+              "seq": 1
+            }
+          ],
+          "boundary_count": 1,
+          "complete": true,
+          "coverage": "COMPLETE_WITHIN_SCOPE",
+          "errors": [],
+          "identity": {
+            "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+            "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+            "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+            "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+            "case_id": "admin-pending-single",
+            "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+            "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+            "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+            "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+            "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+            "schedule": "single",
+            "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+            "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+          },
+          "independent": true,
+          "ledger": [
+            {
+              "boundary": "COMMIT",
+              "route": "EXPLICIT",
+              "seq": 1,
+              "snapshot_sha256": "26fdaee9688afb01fc719295df49a39911b51c87aca7310949355235804e36db"
+            }
+          ],
+          "ledger_sha256": "b6dec15f122ae2853bcb7e086da2b11732568ba2777d6fbca3c0ba3d7e7731cc",
+          "observation_sha256": "fa027bd6369ce826f4b81077d567ebc9ddb168487a61d4cab3eda4fe966f0ff9",
+          "observed": [
+            "before",
+            "after",
+            "successful monitored boundaries via separate read connection"
+          ],
+          "read_errors": [],
+          "required_coverage_met": true,
+          "scope": "INSTRUMENTED_SQLITE",
+          "supported_boundaries": [
+            "EXPLICIT_COMMIT",
+            "EXPLICIT_ROLLBACK",
+            "SQL_COMMIT",
+            "SQL_ROLLBACK",
+            "CONTEXT_MANAGER_COMMIT",
+            "CONTEXT_MANAGER_ROLLBACK"
+          ],
+          "unobserved": [
+            "uncommitted intermediate values",
+            "writers outside instrumented factory",
+            "intervals between observations",
+            "schedules not executed"
+          ],
+          "unsupported_boundaries": [
+            "EXECUTESCRIPT",
+            "SAVEPOINT",
+            "AUTOCOMMIT_WRITE",
+            "CUSTOM_CURSOR",
+            "IMPLICIT_CLOSE",
+            "EXTERNAL_WRITER",
+            "UNINSTRUMENTED_CONNECTION"
+          ],
+          "unsupported_seen": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_granted",
+          "id": "check_granted"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "event": "commit_address",
+          "id": "write"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "done",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "event": "finish",
+          "id": "finish"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": {
+        "id": "admin-pending-ship_between",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "ship_between",
+        "shipment": "pending"
+      },
+      "expected": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "rejected"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "identity": {
+          "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+          "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+          "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+          "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+          "case_id": "admin-pending-ship_between",
+          "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+          "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+          "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+          "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+          "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+          "schedule": "ship_between",
+          "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+          "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "shipped",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "rejected",
+              "updated": 0
+            },
+            "status": 409
+          }
+        ]
+      },
+      "issues": [
+        {
+          "code": "RESPONSE_MISMATCH",
+          "index": 1
+        },
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.changes"
+        },
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.notices"
+        },
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.orders"
+        },
+        {
+          "code": "DB_MISMATCH",
+          "path": "after.receipts"
+        },
+        {
+          "code": "PUBLISHED_CHANGE",
+          "expected": "old",
+          "observed": "new",
+          "snapshot": 2
+        },
+        {
+          "code": "PUBLISHED_CHANGE",
+          "expected": "old",
+          "observed": "new",
+          "snapshot": 3
+        }
+      ],
+      "observed": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "shipped",
+              "old",
+              0
+            ],
+            [
+              "shipped",
+              "old",
+              0,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "observation": {
+          "boundaries": [
+            {
+              "boundary": "COMMIT",
+              "db": {
+                "changes": [
+                  [
+                    "pending",
+                    "old",
+                    0,
+                    "shipped",
+                    "old",
+                    0
+                  ]
+                ],
+                "notices": [],
+                "orders": [
+                  [
+                    1,
+                    "shipped",
+                    "old",
+                    0
+                  ]
+                ],
+                "receipts": []
+              },
+              "route": "EXPLICIT",
+              "seq": 1
+            },
+            {
+              "boundary": "COMMIT",
+              "db": {
+                "changes": [
+                  [
+                    "pending",
+                    "old",
+                    0,
+                    "shipped",
+                    "old",
+                    0
+                  ],
+                  [
+                    "shipped",
+                    "old",
+                    0,
+                    "shipped",
+                    "new",
+                    1
+                  ]
+                ],
+                "notices": [
+                  [
+                    "r1"
+                  ]
+                ],
+                "orders": [
+                  [
+                    1,
+                    "shipped",
+                    "new",
+                    1
+                  ]
+                ],
+                "receipts": [
+                  [
+                    "r1",
+                    "updated"
+                  ]
+                ]
+              },
+              "route": "EXPLICIT",
+              "seq": 2
+            }
+          ],
+          "boundary_count": 2,
+          "complete": true,
+          "coverage": "COMPLETE_WITHIN_SCOPE",
+          "errors": [],
+          "identity": {
+            "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+            "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+            "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+            "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+            "case_id": "admin-pending-ship_between",
+            "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+            "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+            "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+            "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+            "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+            "schedule": "ship_between",
+            "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+            "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+          },
+          "independent": true,
+          "ledger": [
+            {
+              "boundary": "COMMIT",
+              "route": "EXPLICIT",
+              "seq": 1,
+              "snapshot_sha256": "49776dfdaad1e294d7bfbc4bea256ea9fac82562d99db1c2c43062db64b55804"
+            },
+            {
+              "boundary": "COMMIT",
+              "route": "EXPLICIT",
+              "seq": 2,
+              "snapshot_sha256": "5549431f18d1a914ee1dcc24ddca6ca59e7b15ae70c8b8894849fcee6f29c708"
+            }
+          ],
+          "ledger_sha256": "9565c685253cec7f628c9ab4be6660f711f7f258895003cd84aa0e8cf88f5c96",
+          "observation_sha256": "f16d494f85bbbcd7ba845856a69874ee61b464048345aa48028f71fc92308ca5",
+          "observed": [
+            "before",
+            "after",
+            "successful monitored boundaries via separate read connection"
+          ],
+          "read_errors": [],
+          "required_coverage_met": true,
+          "scope": "INSTRUMENTED_SQLITE",
+          "supported_boundaries": [
+            "EXPLICIT_COMMIT",
+            "EXPLICIT_ROLLBACK",
+            "SQL_COMMIT",
+            "SQL_ROLLBACK",
+            "CONTEXT_MANAGER_COMMIT",
+            "CONTEXT_MANAGER_ROLLBACK"
+          ],
+          "unobserved": [
+            "uncommitted intermediate values",
+            "writers outside instrumented factory",
+            "intervals between observations",
+            "schedules not executed"
+          ],
+          "unsupported_boundaries": [
+            "EXECUTESCRIPT",
+            "SAVEPOINT",
+            "AUTOCOMMIT_WRITE",
+            "CUSTOM_CURSOR",
+            "IMPLICIT_CLOSE",
+            "EXTERNAL_WRITER",
+            "UNINSTRUMENTED_CONNECTION"
+          ],
+          "unsupported_seen": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "shipped",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_granted",
+          "id": "check_granted"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "event": "ship",
+          "id": "ship"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "shipped"
+          },
+          "event": "commit_address",
+          "id": "reject"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "done",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "shipped"
+          },
+          "event": "finish",
+          "id": "finish"
+        }
+      ],
+      "status": "FAIL"
+    },
+    {
+      "case": {
+        "id": "admin-pending-ship_after",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "ship_after",
+        "shipment": "pending"
+      },
+      "expected": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ],
+            [
+              "pending",
+              "new",
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "identity": {
+          "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+          "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+          "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+          "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+          "case_id": "admin-pending-ship_after",
+          "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+          "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+          "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+          "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+          "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+          "schedule": "ship_after",
+          "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+          "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "shipped",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "issues": [],
+      "observed": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ],
+            [
+              "pending",
+              "new",
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "observation": {
+          "boundaries": [
+            {
+              "boundary": "COMMIT",
+              "db": {
+                "changes": [
+                  [
+                    "pending",
+                    "old",
+                    0,
+                    "pending",
+                    "new",
+                    1
+                  ]
+                ],
+                "notices": [
+                  [
+                    "r1"
+                  ]
+                ],
+                "orders": [
+                  [
+                    1,
+                    "pending",
+                    "new",
+                    1
+                  ]
+                ],
+                "receipts": [
+                  [
+                    "r1",
+                    "updated"
+                  ]
+                ]
+              },
+              "route": "EXPLICIT",
+              "seq": 1
+            },
+            {
+              "boundary": "COMMIT",
+              "db": {
+                "changes": [
+                  [
+                    "pending",
+                    "old",
+                    0,
+                    "pending",
+                    "new",
+                    1
+                  ],
+                  [
+                    "pending",
+                    "new",
+                    1,
+                    "shipped",
+                    "new",
+                    1
+                  ]
+                ],
+                "notices": [
+                  [
+                    "r1"
+                  ]
+                ],
+                "orders": [
+                  [
+                    1,
+                    "shipped",
+                    "new",
+                    1
+                  ]
+                ],
+                "receipts": [
+                  [
+                    "r1",
+                    "updated"
+                  ]
+                ]
+              },
+              "route": "EXPLICIT",
+              "seq": 2
+            }
+          ],
+          "boundary_count": 2,
+          "complete": true,
+          "coverage": "COMPLETE_WITHIN_SCOPE",
+          "errors": [],
+          "identity": {
+            "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+            "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+            "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+            "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+            "case_id": "admin-pending-ship_after",
+            "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+            "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+            "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+            "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+            "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+            "schedule": "ship_after",
+            "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+            "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+          },
+          "independent": true,
+          "ledger": [
+            {
+              "boundary": "COMMIT",
+              "route": "EXPLICIT",
+              "seq": 1,
+              "snapshot_sha256": "26fdaee9688afb01fc719295df49a39911b51c87aca7310949355235804e36db"
+            },
+            {
+              "boundary": "COMMIT",
+              "route": "EXPLICIT",
+              "seq": 2,
+              "snapshot_sha256": "a1ac598d6ebda5db180287d830d3b1440814906ed124a2e669d3683a472c3da5"
+            }
+          ],
+          "ledger_sha256": "417e26eebe1283e93eea68450def99926a27d6c26c701ce3ff4659ed494bfd93",
+          "observation_sha256": "cffba3fc2588072cd44b81ca59a374e9f570e8688ae865600ea2e5684ca75174",
+          "observed": [
+            "before",
+            "after",
+            "successful monitored boundaries via separate read connection"
+          ],
+          "read_errors": [],
+          "required_coverage_met": true,
+          "scope": "INSTRUMENTED_SQLITE",
+          "supported_boundaries": [
+            "EXPLICIT_COMMIT",
+            "EXPLICIT_ROLLBACK",
+            "SQL_COMMIT",
+            "SQL_ROLLBACK",
+            "CONTEXT_MANAGER_COMMIT",
+            "CONTEXT_MANAGER_ROLLBACK"
+          ],
+          "unobserved": [
+            "uncommitted intermediate values",
+            "writers outside instrumented factory",
+            "intervals between observations",
+            "schedules not executed"
+          ],
+          "unsupported_boundaries": [
+            "EXECUTESCRIPT",
+            "SAVEPOINT",
+            "AUTOCOMMIT_WRITE",
+            "CUSTOM_CURSOR",
+            "IMPLICIT_CLOSE",
+            "EXTERNAL_WRITER",
+            "UNINSTRUMENTED_CONNECTION"
+          ],
+          "unsupported_seen": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "shipped",
+              "updated": 1
+            },
+            "status": 200
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_granted",
+          "id": "check_granted"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "event": "commit_address",
+          "id": "write"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "new",
+            "phase": "settled",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "event": "ship",
+          "id": "ship"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "new",
+            "phase": "done",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "new",
+            "phase": "settled",
+            "shipment": "shipped"
+          },
+          "event": "finish",
+          "id": "finish"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": {
+        "id": "admin-pending-replay",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "replay",
+        "shipment": "pending"
+      },
+      "expected": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "identity": {
+          "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+          "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+          "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+          "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+          "case_id": "admin-pending-replay",
+          "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+          "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+          "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+          "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+          "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+          "schedule": "replay",
+          "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+          "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "replayed",
+              "updated": 0
+            },
+            "status": 200
+          }
+        ]
+      },
+      "issues": [],
+      "observed": {
+        "after": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "pending",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": {
+          "changes": [
+            [
+              "pending",
+              "old",
+              0,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "notices": [
+            [
+              "r1"
+            ]
+          ],
+          "orders": [
+            [
+              1,
+              "pending",
+              "new",
+              1
+            ]
+          ],
+          "receipts": [
+            [
+              "r1",
+              "updated"
+            ]
+          ]
+        },
+        "observation": {
+          "boundaries": [
+            {
+              "boundary": "COMMIT",
+              "db": {
+                "changes": [
+                  [
+                    "pending",
+                    "old",
+                    0,
+                    "pending",
+                    "new",
+                    1
+                  ]
+                ],
+                "notices": [
+                  [
+                    "r1"
+                  ]
+                ],
+                "orders": [
+                  [
+                    1,
+                    "pending",
+                    "new",
+                    1
+                  ]
+                ],
+                "receipts": [
+                  [
+                    "r1",
+                    "updated"
+                  ]
+                ]
+              },
+              "route": "EXPLICIT",
+              "seq": 1
+            },
+            {
+              "boundary": "COMMIT",
+              "db": {
+                "changes": [
+                  [
+                    "pending",
+                    "old",
+                    0,
+                    "pending",
+                    "new",
+                    1
+                  ]
+                ],
+                "notices": [
+                  [
+                    "r1"
+                  ]
+                ],
+                "orders": [
+                  [
+                    1,
+                    "pending",
+                    "new",
+                    1
+                  ]
+                ],
+                "receipts": [
+                  [
+                    "r1",
+                    "updated"
+                  ]
+                ]
+              },
+              "route": "EXPLICIT",
+              "seq": 2
+            }
+          ],
+          "boundary_count": 2,
+          "complete": true,
+          "coverage": "COMPLETE_WITHIN_SCOPE",
+          "errors": [],
+          "identity": {
+            "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+            "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+            "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+            "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+            "case_id": "admin-pending-replay",
+            "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+            "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+            "initial_sha256": "733ec4fd6de35cf5e1552f856df4f626734790d04ba870e9e1e57fd0ef643564",
+            "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+            "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+            "schedule": "replay",
+            "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+            "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+          },
+          "independent": true,
+          "ledger": [
+            {
+              "boundary": "COMMIT",
+              "route": "EXPLICIT",
+              "seq": 1,
+              "snapshot_sha256": "26fdaee9688afb01fc719295df49a39911b51c87aca7310949355235804e36db"
+            },
+            {
+              "boundary": "COMMIT",
+              "route": "EXPLICIT",
+              "seq": 2,
+              "snapshot_sha256": "26fdaee9688afb01fc719295df49a39911b51c87aca7310949355235804e36db"
+            }
+          ],
+          "ledger_sha256": "b93bfea852417ecc89e416d703c9ac48faa0b3f052e0f3320b8ff49c60952566",
+          "observation_sha256": "76fcf648ea1263e3ad5a8cc4e2e99b90bd90bd76897468bba065ce2b99181fb6",
+          "observed": [
+            "before",
+            "after",
+            "successful monitored boundaries via separate read connection"
+          ],
+          "read_errors": [],
+          "required_coverage_met": true,
+          "scope": "INSTRUMENTED_SQLITE",
+          "supported_boundaries": [
+            "EXPLICIT_COMMIT",
+            "EXPLICIT_ROLLBACK",
+            "SQL_COMMIT",
+            "SQL_ROLLBACK",
+            "CONTEXT_MANAGER_COMMIT",
+            "CONTEXT_MANAGER_ROLLBACK"
+          ],
+          "unobserved": [
+            "uncommitted intermediate values",
+            "writers outside instrumented factory",
+            "intervals between observations",
+            "schedules not executed"
+          ],
+          "unsupported_boundaries": [
+            "EXECUTESCRIPT",
+            "SAVEPOINT",
+            "AUTOCOMMIT_WRITE",
+            "CUSTOM_CURSOR",
+            "IMPLICIT_CLOSE",
+            "EXTERNAL_WRITER",
+            "UNINSTRUMENTED_CONNECTION"
+          ],
+          "unsupported_seen": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "updated",
+              "updated": 1
+            },
+            "status": 200
+          },
+          {
+            "body": {
+              "result": "replayed",
+              "updated": 0
+            },
+            "status": 200
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "pending"
+          },
+          "event": "check_granted",
+          "id": "check_granted"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "granted",
+            "shipment": "pending"
+          },
+          "event": "commit_address",
+          "id": "write"
+        },
+        {
+          "after": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "done",
+            "shipment": "pending"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "new",
+            "frozen": "old",
+            "phase": "settled",
+            "shipment": "pending"
+          },
+          "event": "finish",
+          "id": "finish"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "case": {
+        "id": "admin-shipped-single",
+        "request": {
+          "actor": "admin",
+          "key": "r1"
+        },
+        "schedule": "single",
+        "shipment": "shipped"
+      },
+      "expected": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "identity": {
+          "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+          "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+          "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+          "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+          "case_id": "admin-shipped-single",
+          "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+          "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+          "initial_sha256": "183c3d6e554f33e8ffc6e5047c609a149bfb37b0dd6e149849de0211cf42ff76",
+          "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+          "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+          "schedule": "single",
+          "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+          "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+        },
+        "mid": null,
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "issues": [],
+      "observed": {
+        "after": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "before": {
+          "changes": [],
+          "notices": [],
+          "orders": [
+            [
+              1,
+              "shipped",
+              "old",
+              0
+            ]
+          ],
+          "receipts": []
+        },
+        "mid": null,
+        "observation": {
+          "boundaries": [],
+          "boundary_count": 0,
+          "complete": true,
+          "coverage": "COMPLETE_WITHIN_SCOPE",
+          "errors": [],
+          "identity": {
+            "api_sha256": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+            "baseline_sha256": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+            "binding_sha256": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+            "candidate_sha256": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+            "case_id": "admin-shipped-single",
+            "compiled_sha256": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+            "history_sha256": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+            "initial_sha256": "183c3d6e554f33e8ffc6e5047c609a149bfb37b0dd6e149849de0211cf42ff76",
+            "request_sha256": "2881b9250e155439a36be4619f1a06e2b8e8be57de1f37d6b20ead6b95f5ab34",
+            "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+            "schedule": "single",
+            "spec_sha256": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+            "subject_sha256": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+          },
+          "independent": true,
+          "ledger": [],
+          "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "observation_sha256": "6238d58894a8712de494eaeb5875c145f5cbc5371094fd2c601bd69d34236032",
+          "observed": [
+            "before",
+            "after",
+            "successful monitored boundaries via separate read connection"
+          ],
+          "read_errors": [],
+          "required_coverage_met": true,
+          "scope": "INSTRUMENTED_SQLITE",
+          "supported_boundaries": [
+            "EXPLICIT_COMMIT",
+            "EXPLICIT_ROLLBACK",
+            "SQL_COMMIT",
+            "SQL_ROLLBACK",
+            "CONTEXT_MANAGER_COMMIT",
+            "CONTEXT_MANAGER_ROLLBACK"
+          ],
+          "unobserved": [
+            "uncommitted intermediate values",
+            "writers outside instrumented factory",
+            "intervals between observations",
+            "schedules not executed"
+          ],
+          "unsupported_boundaries": [
+            "EXECUTESCRIPT",
+            "SAVEPOINT",
+            "AUTOCOMMIT_WRITE",
+            "CUSTOM_CURSOR",
+            "IMPLICIT_CLOSE",
+            "EXTERNAL_WRITER",
+            "UNINSTRUMENTED_CONNECTION"
+          ],
+          "unsupported_seen": []
+        },
+        "responses": [
+          {
+            "body": {
+              "result": "denied",
+              "updated": 0
+            },
+            "status": 403
+          }
+        ]
+      },
+      "planned_trace": [
+        {
+          "after": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "denied",
+            "shipment": "shipped"
+          },
+          "before": {
+            "actor": "admin",
+            "address": "old",
+            "frozen": "old",
+            "phase": "idle",
+            "shipment": "shipped"
+          },
+          "event": "check_denied",
+          "id": "check_denied"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "evidence_version": "3.1",
+  "implementation": "FAIL",
+  "integration": "BLOCKED",
+  "mode": "stale",
+  "model_report": {
+    "checks": {
+      "real_application": "NOT_RUN"
+    },
+    "errors": [],
+    "model": {
+      "complete": true,
+      "inputs": [
+        {
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "input": {
+            "actor": "customer",
+            "shipment": "pending"
+          },
+          "must_finish": true,
+          "must_finish_correctly": true
+        },
+        {
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "input": {
+            "actor": "customer",
+            "shipment": "shipped"
+          },
+          "must_finish": true,
+          "must_finish_correctly": true
+        },
+        {
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "input": {
+            "actor": "admin",
+            "shipment": "pending"
+          },
+          "must_finish": true,
+          "must_finish_correctly": true
+        },
+        {
+          "can_finish": true,
+          "can_finish_correctly": true,
+          "input": {
+            "actor": "admin",
+            "shipment": "shipped"
+          },
+          "must_finish": true,
+          "must_finish_correctly": true
+        }
+      ],
+      "operations": 248,
+      "totals": {
+        "can_finish": 4,
+        "can_finish_correctly": 4,
+        "must_finish": 4,
+        "must_finish_correctly": 4
+      },
+      "transitions": 15,
+      "visited": 19
+    },
+    "sha256": {
+      "baseline": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+      "candidate": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+      "spec": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526"
+    },
+    "status": "PASS_MODEL_ONLY"
+  },
+  "run_id": "RUN-10f5d529086c4431b4b72951cc974ea9",
+  "scope": "LOCAL_HTTP_SQLITE",
+  "sha256": {
+    "api": "33c2f25d9e65300b2a65976a7ae03166972878f3e3a488c5d03bf5368216af63",
+    "baseline": "405b0fb74594fed7de56b06fc54a6b64df3f7109b7e035000a704f9114f5a517",
+    "binding": "6df3a274d30efae61c1e343eb8f19455a2f275c4a4d97d8155d95fc4d4e38ced",
+    "candidate": "1ded1af67b35f4d9df3f7fe4c1de355ff13f59dbfc5bfb20d1e518da0f41acb6",
+    "compiled": "463104beb73aeefd009c7479ca9b7f0735b844831d97e5d742f9f40a2daa7526",
+    "history": "28a02575d4b95477ef491596934bf65136672b73cda998c663e7025c14453641",
+    "spec": "606fa4f264c387032c26ef592738b18d5a003d8c8754d6a9dfb818afc404a11c",
+    "subject": "5078b0b554209a7f319449c0996066e14c697af41a3db39fc32fdd7707f68558"
+  },
+  "status": "FAIL"
+}
